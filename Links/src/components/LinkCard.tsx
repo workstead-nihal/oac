@@ -87,7 +87,7 @@ export default function LinkCard({ link, index }: LinkCardProps) {
     animationDelay: `${Math.min(index * 60, 600)}ms`,
   };
 
-  // If the card is featured (e.g. Otaku Community Day 2026 Tickets)
+  // If the card is featured (e.g. Mortal Kombat Showdown PS5 Tournament)
   if (link.isFeatured) {
     return (
       <a

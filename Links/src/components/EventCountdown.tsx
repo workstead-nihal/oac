@@ -14,24 +14,9 @@ interface EventSchedule {
 }
 
 /**
- * Chronological event schedule:
- * Otaku Community Day 2026:
- * - Starts: Nov 29, 2026 at 12:00 PM IST (12:00)
- * - Ends:   Nov 29, 2026 at 5:00 PM IST (17:00)
+ * Chronological event schedule (empty when no active events are scheduled)
  */
-const EVENT_SCHEDULE: EventSchedule[] = [
-  {
-    id: 'ocd-2026',
-    badge: 'COUNTDOWN TO OCD 2026 🔥',
-    liveBadge: '🔥 OTAKU DAY IS LIVE NOW!',
-    title: 'Otaku Community Day',
-    liveTitle: 'Otaku Community Day • Festival Underway',
-    startDate: new Date('2026-11-29T12:00:00+05:30').getTime(),
-    endDate: new Date('2026-11-29T17:00:00+05:30').getTime(),
-    url: 'https://greet.fydo.in/otaku-community-day-2026',
-    ariaLabel: 'Book Passes for Otaku Community Day 2026',
-  },
-];
+const EVENT_SCHEDULE: EventSchedule[] = [];
 
 interface CountdownState {
   activeEvent: EventSchedule | null;

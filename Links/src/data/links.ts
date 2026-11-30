@@ -158,24 +158,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ];
 
-// Official Links & Registrations: Flagship featured tickets at top, followed by tournaments and forms
+// Official Links & Registrations: Tournaments, competitions, and volunteer applications
 export const LINK_ITEMS: LinkItem[] = [
-  // 1. Featured Flagship: Otaku Community Day 2026 Tickets (Nov 29, 2026 • 12 PM – 5 PM)
-  {
-    id: 'ocd-tickets-2026',
-    title: 'Otaku Community Day 2026 Tickets',
-    subtitle: 'Book your pass for the biggest anime gathering in Odisha. Cosplay, stalls, games & music! Nov 29 • 12 PM – 5 PM.',
-    url: 'https://greet.fydo.in/otaku-community-day-2026',
-    badge: '🔥 TICKETS LIVE',
-    badgeColor: 'red',
-    thumbnailUrl: '/images/ocd-poster.png',
-    isFeatured: true,
-    highlightGlow: true,
-    actionText: 'Book Tickets',
-    iconName: 'Ticket',
-  },
-
-  // 2. Esports Tournament: Mortal Kombat Showdown PS5
+  // 1. Featured Esports Tournament: Mortal Kombat Showdown PS5
   {
     id: 'mortal-kombat-showdown-ps5',
     title: 'MORTAL KOMBAT SHOWDOWN — PS5 TOURNAMENT',
@@ -184,13 +169,13 @@ export const LINK_ITEMS: LinkItem[] = [
     badge: '🎮 PS5 ESPORTS',
     badgeColor: 'red',
     thumbnailUrl: '/images/mortal-kombat-ps5.jpg',
-    isFeatured: false,
+    isFeatured: true,
     highlightGlow: true,
     actionText: 'Register Tournament',
     iconName: 'Gamepad2',
   },
 
-  // 3. Esports Tournament: Free Fire BR Championship
+  // 2. Esports Tournament: Free Fire BR Championship
   {
     id: 'otakus-arena-free-fire-2026',
     title: 'OTAKUS ARENA × OAC — FREE FIRE BR CHAMPIONSHIP 2026',
@@ -205,7 +190,7 @@ export const LINK_ITEMS: LinkItem[] = [
     iconName: 'Trophy',
   },
 
-  // 4. Applications: Art Competition
+  // 3. Applications: Art Competition
   {
     id: 'art-competition',
     title: 'ART COMPETITION REGISTRATION',
@@ -220,7 +205,7 @@ export const LINK_ITEMS: LinkItem[] = [
     iconName: 'Sparkles',
   },
 
-  // 5. Applications: Cosplay Competition
+  // 4. Applications: Cosplay Competition
   {
     id: 'cosplay-competition',
     title: 'COSPLAY COMPETITION REGISTRATION',
@@ -235,37 +220,7 @@ export const LINK_ITEMS: LinkItem[] = [
     iconName: 'Sparkles',
   },
 
-  // 6. Applications: Talent Hunt
-  {
-    id: 'ocd-talent-hunt',
-    title: 'OTAKU COMMUNITY DAY TALENT HUNT',
-    subtitle: 'Singing, dancing, skits, instruments, or stand-up anime acts — claim your spotlight on stage.',
-    url: 'https://forms.gle/1FsywXWyUaTpoSux6',
-    badge: '🌟 STAGE & AUDITIONS',
-    badgeColor: 'gold',
-    thumbnailUrl: '/images/ocd-talent-hunt.jpg',
-    isFeatured: false,
-    highlightGlow: false,
-    actionText: 'Apply Now',
-    iconName: 'Mic',
-  },
-
-  // 7. Applications: Vendors & Stalls
-  {
-    id: 'ocd-vendor-applications',
-    title: 'OTAKU COMMUNITY DAY Vendor & Stall Applications',
-    subtitle: 'Showcase your anime merch, artwork, manga, food, or crafts to thousands of otaku attendees.',
-    url: 'https://forms.gle/JQXuGs6Uat48q8TG8',
-    badge: '🛍️ STALLS & MERCH',
-    badgeColor: 'emerald',
-    thumbnailUrl: '/images/ocd-stalls.jpg',
-    isFeatured: false,
-    highlightGlow: false,
-    actionText: 'Register Stall',
-    iconName: 'Store',
-  },
-
-  // 8. Applications: OAC Crew Volunteer
+  // 5. Applications: OAC Crew Volunteer
   {
     id: 'oac-crew-volunteer',
     title: '🔥 OAC CREW 001 — VOLUNTEER APPLICATIONS OPEN!',
