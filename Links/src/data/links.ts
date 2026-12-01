@@ -132,7 +132,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'discord',
     name: 'Discord',
-    url: 'https://discord.gg/VnUDQh4yJv',
+    url: 'https://discord.gg/bWaFe5wt8M',
     icon: 'MessageSquare',
     handle: 'discord.gg/oac',
     color: '#5865F2',
