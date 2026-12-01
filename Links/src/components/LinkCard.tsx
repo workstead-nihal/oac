@@ -16,14 +16,19 @@ export default function LinkCard({ link, index }: LinkCardProps) {
     if (isExpanding) return;
 
     // Strict security check: prevent javascript: and data: URI execution
-    const isSafeUrl = /^(https?:\/\/|mailto:)/i.test(link.url);
+    const isInternalHash = link.url.startsWith('#');
+    const isSafeUrl = /^(https?:\/\/|mailto:)/i.test(link.url) || isInternalHash;
     if (!isSafeUrl) return;
 
     setIsExpanding(true);
 
-    // Expand & burst animation, then redirect after 380ms
+    // Expand & burst animation, then navigate after 380ms
     setTimeout(() => {
-      window.open(link.url, '_blank', 'noopener,noreferrer');
+      if (isInternalHash) {
+        window.location.hash = link.url;
+      } else {
+        window.open(link.url, '_blank', 'noopener,noreferrer');
+      }
       // Reset expansion after a brief delay
       setTimeout(() => {
         setIsExpanding(false);
