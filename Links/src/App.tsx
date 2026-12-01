@@ -10,7 +10,7 @@ import ShareModal from './components/ShareModal';
 import Toast from './components/Toast';
 import { LINK_ITEMS } from './data/links';
 import { getAssetUrl } from './utils/assets';
-import { Radio, Sparkles } from 'lucide-react';
+import { Radio, Sparkles, Camera, ArrowLeft } from 'lucide-react';
 
 export default function App() {
   const [qrModalOpen, setQrModalOpen] = useState(false);
@@ -18,16 +18,23 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [currentUrl, setCurrentUrl] = useState('https://joinoac.in/links/');
   const [redirectingTo, setRedirectingTo] = useState<string | null>(null);
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setCurrentUrl(window.location.href);
 
+      const syncHash = () => {
+        setShowComingSoon(window.location.hash === '#coming-soon');
+      };
+      syncHash();
+      window.addEventListener('hashchange', syncHash);
+
       // Custom shortcut redirect support (e.g. ?go=tickets or ?go=discord)
       const params = new URLSearchParams(window.location.search);
       const goTarget = params.get('go') || window.location.hash.replace('#', '');
       
-      if (goTarget) {
+      if (goTarget && goTarget !== 'coming-soon') {
         const found = LINK_ITEMS.find(
           (item) =>
             item.id.toLowerCase().includes(goTarget.toLowerCase()) ||
@@ -41,6 +48,8 @@ export default function App() {
           }, 800);
         }
       }
+
+      return () => window.removeEventListener('hashchange', syncHash);
     }
   }, []);
 
@@ -50,6 +59,42 @@ export default function App() {
       setToastMessage(null);
     }, 2500);
   };
+
+  // If viewing the Coming Soon page (#coming-soon)
+  if (showComingSoon) {
+    return (
+      <div className="min-h-screen min-h-[100dvh] bg-[#0C0C0C] flex flex-col items-center justify-center text-center p-4 xs:p-6 text-white relative overflow-hidden">
+        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#10B981]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#059669]/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+
+        <div className="relative z-10 max-w-md w-full p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-[#10B981]/30 backdrop-blur-md shadow-[0_0_40px_rgba(16,185,129,0.15)]">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#10B981]/20 border border-[#10B981]/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+            <Camera className="w-8 h-8 text-[#34D399]" />
+          </div>
+          <span className="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[11px] font-mono font-bold tracking-wider text-[#34D399] uppercase mb-3">
+            ⏳ COMING SOON
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl text-white tracking-wide">
+            OTAKU DAY 2026 : PHOTOS &amp; VIDEOS
+          </h1>
+          <p className="text-sm text-gray-300 mt-3 leading-relaxed">
+            Official event photos and aftermovies from Otaku Community Day 2026 are currently being curated. Check back soon!
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              window.location.hash = '';
+              setShowComingSoon(false);
+            }}
+            className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981]/20 hover:bg-[#10B981]/30 border border-[#10B981]/40 text-sm font-semibold text-[#34D399] transition-all cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Link Hub</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // If executing a direct shortcut redirect (?go=...)
   if (redirectingTo) {

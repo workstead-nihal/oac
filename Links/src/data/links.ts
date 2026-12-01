@@ -177,7 +177,7 @@ export const LINK_ITEMS: LinkItem[] = [
     id: 'otaku-day-2026-photos-videos',
     title: 'Otaku Day 2026 : Photos & Videos',
     subtitle: 'Official photos and videos from Otaku Community Day 2026 are coming soon! Stay tuned.',
-    url: 'https://joinoac.in/links/',
+    url: '#coming-soon',
     badge: '⏳ COMING SOON',
     badgeColor: 'emerald',
     isFeatured: false,
