@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Flame, Ticket } from 'lucide-react';
+import { Flame, Camera } from 'lucide-react';
 
 interface EventSchedule {
   id: string;
@@ -22,8 +22,8 @@ const EVENT_SCHEDULE: EventSchedule[] = [
     id: 'dooms-day-2026',
     badge: 'COUNTDOWN TO DOOMS DAY 🔥',
     liveBadge: '🔥 DOOMS DAY IS LIVE NOW!',
-    title: 'Dooms Day : Movie MeetUp',
-    liveTitle: 'Dooms Day : Movie MeetUp • Live Today',
+    title: 'Dooms Day : Movie Release',
+    liveTitle: 'Dooms Day : Movie Release • Out Today',
     startDate: new Date('2026-12-17T00:00:00+05:30').getTime(),
     endDate: new Date('2026-12-17T23:59:59+05:30').getTime(),
     url: 'https://chat.whatsapp.com/GxI7YDj2DdB1THGRyJsmfc',
@@ -166,8 +166,8 @@ export default function EventCountdown() {
         </div>
 
         {/* Action Icon */}
-        <div className="hidden xs:flex items-center justify-center pl-1 text-gray-400 transition-all group-hover:text-[#F3B334] group-hover:translate-x-0.5">
-          <Ticket className="w-4 h-4" />
+        <div className="hidden xs:flex items-center justify-center pl-1 text-gray-400 transition-all group-hover:text-[#34D399] group-hover:translate-x-0.5">
+          <Camera className="w-4 h-4" />
         </div>
       </div>
       </a>
