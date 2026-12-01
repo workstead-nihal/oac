@@ -14,9 +14,22 @@ interface EventSchedule {
 }
 
 /**
- * Chronological event schedule (empty when no active events are scheduled)
+ * Chronological event schedule:
+ * Dooms Day : Movie MeetUp (Dec 17, 2026)
  */
-const EVENT_SCHEDULE: EventSchedule[] = [];
+const EVENT_SCHEDULE: EventSchedule[] = [
+  {
+    id: 'dooms-day-2026',
+    badge: 'COUNTDOWN TO DOOMS DAY 🔥',
+    liveBadge: '🔥 DOOMS DAY IS LIVE NOW!',
+    title: 'Dooms Day : Movie MeetUp',
+    liveTitle: 'Dooms Day : Movie MeetUp • Live Today',
+    startDate: new Date('2026-12-17T00:00:00+05:30').getTime(),
+    endDate: new Date('2026-12-17T23:59:59+05:30').getTime(),
+    url: 'https://chat.whatsapp.com/GxI7YDj2DdB1THGRyJsmfc',
+    ariaLabel: 'Join WhatsApp Group for Dooms Day : Movie MeetUp',
+  },
+];
 
 interface CountdownState {
   activeEvent: EventSchedule | null;
