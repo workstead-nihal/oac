@@ -176,13 +176,13 @@ export const LINK_ITEMS: LinkItem[] = [
   {
     id: 'otaku-day-2026-photos-videos',
     title: 'Otaku Day 2026 : Photos & Videos',
-    subtitle: 'Relive the best moments! Browse and download official photos and videos from Otaku Community Day 2026.',
-    url: 'https://drive.google.com/drive/folders/1z5Oq17BkbxuA493anv9dnfXAk0AN8CMG',
-    badge: '📸 EVENT GALLERY',
+    subtitle: 'Official photos and videos from Otaku Community Day 2026 are coming soon! Stay tuned.',
+    url: 'https://joinoac.in/links/',
+    badge: '⏳ COMING SOON',
     badgeColor: 'emerald',
     isFeatured: false,
     highlightGlow: false,
-    actionText: 'Open Drive Gallery',
+    actionText: 'Coming Soon',
     iconName: 'Sparkles',
   },
 ];
