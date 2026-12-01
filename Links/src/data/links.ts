@@ -158,5 +158,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ];
 
-// Official Links & Registrations (currently empty)
-export const LINK_ITEMS: LinkItem[] = [];
+// Official Links & Registrations
+export const LINK_ITEMS: LinkItem[] = [
+  {
+    id: 'dooms-day-movie-meetup',
+    title: 'Dooms Day : Movie MeetUp',
+    subtitle: 'Join the official WhatsApp group for the Dooms Day Movie MeetUp!',
+    url: 'https://chat.whatsapp.com/GxI7YDj2DdB1THGRyJsmfc',
+    badge: '🎬 MOVIE MEETUP',
+    badgeColor: 'emerald',
+    isFeatured: false,
+    highlightGlow: true,
+    actionText: 'Join WhatsApp Group',
+    iconName: 'MessageCircle',
+  },
+];
