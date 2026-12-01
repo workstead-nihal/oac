@@ -94,25 +94,31 @@ export default function EventCountdown() {
   const currentTitle = isLive ? activeEvent.liveTitle : activeEvent.title;
 
   return (
-    <a
-      href={activeEvent.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={activeEvent.ariaLabel}
-      className="group w-full mb-3 p-3 xs:p-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer bg-gradient-to-r from-[#D91515]/20 via-[#F3B334]/15 to-[#D91515]/20 border-[#F3B334]/40 hover:border-[#F3B334] shadow-glow-gold"
+    <>
+      {/* Dooms Day Theme — ORIGINAL: bg-gradient-to-r from-[#D91515]/20 via-[#F3B334]/15 to-[#D91515]/20 border-[#F3B334]/40 hover:border-[#F3B334] shadow-glow-gold */}
+      <a
+        href={activeEvent.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={activeEvent.ariaLabel}
+        className="group w-full mb-3 p-3 xs:p-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer bg-gradient-to-r from-[#059669]/25 via-[#10B981]/15 to-[#059669]/25 border-[#10B981]/45 hover:border-[#34D399] shadow-[0_0_25px_rgba(16,185,129,0.2)]"
       title={activeEvent.ariaLabel}
     >
       {/* Left: Badge & Title */}
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform bg-[#D91515]/30 border border-[#D91515]/50 shadow-glow-red">
-          <Flame className="w-4 h-4 text-[#F3B334] animate-pulse" />
+        {/* ORIGINAL: bg-[#D91515]/30 border border-[#D91515]/50 shadow-glow-red */}
+        <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform bg-[#10B981]/25 border border-[#10B981]/50 shadow-[0_0_15px_rgba(16,185,129,0.35)]">
+          {/* ORIGINAL: text-[#F3B334] */}
+          <Flame className="w-4 h-4 text-[#34D399] animate-pulse" />
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-mono tracking-wider font-bold uppercase text-[#F3B334]">
+            {/* ORIGINAL: text-[#F3B334] */}
+            <span className="text-[10px] font-mono tracking-wider font-bold uppercase text-[#34D399]">
               {currentBadge}
             </span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full animate-ping bg-[#D91515]" />
+            {/* ORIGINAL: bg-[#D91515] */}
+            <span className="inline-block w-1.5 h-1.5 rounded-full animate-ping bg-[#10B981]" />
           </div>
           <p className="text-xs text-gray-200 font-semibold group-hover:text-white transition-colors">
             {currentTitle}
@@ -164,6 +170,7 @@ export default function EventCountdown() {
           <Ticket className="w-4 h-4" />
         </div>
       </div>
-    </a>
+      </a>
+    </>
   );
 }

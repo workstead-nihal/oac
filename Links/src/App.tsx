@@ -84,10 +84,13 @@ export default function App() {
         <div className="absolute inset-0 noise-texture opacity-[0.035]" />
       </div>
 
-      {/* Floating decorative ambient light elements from main website */}
-      <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" />
+      {/* Floating decorative ambient light elements (Dooms Day Theme — original crimson/gold preserved below) */}
+      {/* ORIGINAL: <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" /> */}
+      {/* ORIGINAL: <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" /> */}
+      {/* ORIGINAL: <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" /> */}
+      <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#10B981]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
+      <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#059669]/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+      <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#10B981]/20 via-[#34D399]/10 to-transparent blur-[90px] pointer-events-none" />
 
       {/* Floating Sakura / Embers Particle Background (Always Active) */}
       <ParticleBackground />
