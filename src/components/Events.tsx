@@ -61,15 +61,17 @@ export default function Events({ onJoinClick }: EventProps) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section heading */}
-        <div className="text-center mb-16">
-          <p className="text-[#F3B334] text-sm tracking-[0.3em] uppercase font-medium mb-4">
-            What's Happening
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white leading-tight">
-            Upcoming <span className="text-gradient-gold">Events</span>
-          </h2>
-          <p className="mt-6 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
-            From cosplay conventions to cozy screening nights — there's always
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 border-b border-white/10 pb-8">
+          <div>
+            <p className="hud-tag text-[#F3B334] mb-3">
+              What&apos;s Happening // Schedule
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white leading-none">
+              Events &amp; <span className="text-gradient-gold">Meetups</span>
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-gray-400 max-w-md">
+            From cosplay conventions to cozy screening nights — there&apos;s always
             something happening at OAC. Come hang out.
           </p>
         </div>
@@ -79,89 +81,95 @@ export default function Events({ onJoinClick }: EventProps) {
           {events.map((event) => (
             <div
               key={event.title}
-              className={`group relative p-6 sm:p-8 rounded-2xl border transition-all duration-300 ${
+              className={`hud-card group p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between ${
                 event.inactive
-                  ? 'bg-white/[0.02] border-white/10 grayscale'
+                  ? 'opacity-65 grayscale'
                   : event.featured
-                  ? 'bg-gradient-to-br from-[#D91515]/15 to-[#F3B334]/5 border-[#D91515]/30 hover:border-[#D91515]/50 hover:-translate-y-1'
-                  : 'bg-white/[0.03] border-white/5 hover:border-[#F3B334]/30 hover:-translate-y-1'
+                  ? 'border-[#D91515]/50 hover:border-[#D91515] hover:-translate-y-1'
+                  : 'hover:border-[#F3B334]/50 hover:-translate-y-1'
               }`}
             >
-              {/* Tag */}
-              <div className="flex items-center justify-between mb-4">
-                <span className={`text-[10px] font-semibold uppercase tracking-[0.2em] px-3 py-1 rounded-full ${
-                  event.featured
-                    ? 'bg-[#D91515] text-white'
-                    : 'bg-white/10 text-[#F3B334]'
-                }`}>
-                  {event.inactive ? 'Inactive' : event.tag}
-                </span>
-                {event.featured && (
-                  <span className="text-[#F3B334] text-xs font-medium animate-pulse-slow">
-                    Don't miss out
+              <div>
+                {/* Tag */}
+                <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-white/10">
+                  <span className={`text-[10px] font-bold uppercase tracking-[0.22em] px-3 py-1 ${
+                    event.inactive
+                      ? 'bg-white/10 text-gray-400'
+                      : event.featured
+                      ? 'bg-[#D91515] text-white'
+                      : 'bg-[#F3B334]/15 text-[#F3B334] border border-[#F3B334]/30'
+                  }`}>
+                    {event.inactive ? 'Inactive' : event.tag}
                   </span>
-                )}
+                  {event.featured && (
+                    <span className="text-[#F3B334] text-[11px] font-semibold uppercase tracking-widest animate-pulse-slow">
+                      Flagship 2026
+                    </span>
+                  )}
+                </div>
+
+                <h3 className={`font-display text-2xl sm:text-3xl mb-3 ${event.inactive ? 'text-gray-400' : 'text-white'}`}>
+                  {event.title}
+                </h3>
+                <p className="text-sm text-gray-400 leading-relaxed mb-6 whitespace-pre-line">
+                  {event.desc}
+                </p>
               </div>
 
-              <h3 className={`font-display text-2xl sm:text-3xl mb-3 ${event.inactive ? 'text-gray-400' : 'text-white'}`}>
-                {event.title}
-              </h3>
-              <p className="text-sm text-gray-400 leading-relaxed mb-5 whitespace-pre-line">
-                {event.desc}
-              </p>
-
-              {/* Event details */}
-              {!event.inactive && (
-              <div className="space-y-2.5 mb-6">
-                <div className="flex items-center gap-3 text-sm text-gray-300">
-                  <Calendar size={16} className="text-[#D91515] flex-shrink-0" />
-                  <span>{event.date}</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-gray-300">
-                  <MapPin size={16} className="text-[#F3B334] flex-shrink-0" />
-                  <span>{event.location}</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-gray-300">
-                  <Clock size={16} className="text-[#D91515] flex-shrink-0" />
-                  <span>{event.time}</span>
-                </div>
-              </div>
-              )}
-
-              {/* CTA */}
-              {event.inactive ? (
-                <p className="text-sm font-medium text-gray-400">Currently inactive — updates coming later.</p>
-              ) : (
-                <>
-                <div className="flex flex-wrap items-center gap-4">
-                {event.ticketUrl && (
-                  <a
-                    href={event.ticketUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#D91515] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-colors"
-                  >
-                    {event.ticketLabel || 'Book Tickets'}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
+              <div>
+                {/* Event details */}
+                {!event.inactive && (
+                  <div className="grid grid-cols-1 gap-2 mb-6 p-3.5 bg-black/50 border border-white/10">
+                    <div className="flex items-center gap-3 text-xs sm:text-sm text-gray-300">
+                      <Calendar size={15} className="text-[#D91515] flex-shrink-0" />
+                      <span>{event.date}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs sm:text-sm text-gray-300">
+                      <MapPin size={15} className="text-[#F3B334] flex-shrink-0" />
+                      <span>{event.location}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs sm:text-sm text-gray-300">
+                      <Clock size={15} className="text-[#D91515] flex-shrink-0" />
+                      <span>{event.time}</span>
+                    </div>
+                  </div>
                 )}
-                <button
-                type="button"
-                onClick={onJoinClick}
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-white group-hover:text-[#F3B334] transition-colors"
-              >
-                Get Involved
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-                </div>
-                </>
-              )}
+
+                {/* CTA */}
+                {event.inactive ? (
+                  <p className="text-xs font-mono uppercase tracking-wider text-gray-500">
+                    Status: Currently inactive — updates coming later.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap items-center gap-4">
+                    {event.ticketUrl && (
+                      <a
+                        href={event.ticketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-2 bg-[#D91515] border border-[#D91515] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-[#F3B334] hover:border-[#F3B334] hover:text-[#0C0C0C] transition-colors"
+                      >
+                        {event.ticketLabel || 'Book Tickets'}
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={onJoinClick}
+                      className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2.5 border border-white/15 text-xs font-bold uppercase tracking-[0.16em] text-white hover:border-[#F3B334] hover:text-[#F3B334] transition-colors"
+                    >
+                      Get Involved
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>
 
         {/* Marquee strip */}
-        <div className="mt-16 overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] py-5">
+        <div className="mt-16 overflow-hidden border border-white/10 bg-white/[0.02] py-5">
           <div className="flex animate-marquee whitespace-nowrap">
             {[...Array(2)].map((_, dup) => (
               <div key={dup} className="flex items-center gap-8 px-4">

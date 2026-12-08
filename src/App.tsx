@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Gallery from '@/components/Gallery';
 import Events from '@/components/Events';
+import About from '@/components/About';
+import Chapters from '@/components/Chapters';
+import Gallery from '@/components/Gallery';
 import Footer from '@/components/Footer';
 import JoinModal from '@/components/JoinModal';
 import QuestPopup from '@/components/QuestPopup';
@@ -16,14 +17,14 @@ export default function App() {
       <Navbar onJoinClick={() => setJoinOpen(true)} />
       <main>
         <Hero onJoinClick={() => setJoinOpen(true)} />
-        <About />
-        {/* Added the onJoinClick prop here so the modal opens! */}
-        <Gallery onJoinClick={() => setJoinOpen(true)} />
         <Events onJoinClick={() => setJoinOpen(true)} />
+        <About />
+        <Chapters onJoinClick={() => setJoinOpen(true)} />
+        <Gallery onJoinClick={() => setJoinOpen(true)} />
       </main>
       <Footer onJoinClick={() => setJoinOpen(true)} />
       <JoinModal isOpen={joinOpen} onClose={() => setJoinOpen(false)} />
-      
+
       {/* Floating Quest Pop-up */}
       <QuestPopup />
     </div>

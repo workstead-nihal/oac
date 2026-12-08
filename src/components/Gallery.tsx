@@ -74,15 +74,15 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
         </div>
 
         {/* Filter buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
+        <div className="flex flex-wrap justify-center gap-2.5 mb-10">
           {(['All', 'Cosplay', 'Art', 'Events'] as FilterType[]).map((type) => (
             <button
               key={type}
               onClick={() => setFilter(type)}
-              className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] border transition-all duration-300 ${
                 filter === type
-                  ? 'bg-[#D91515] text-white glow-red'
-                  : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
+                  ? 'bg-[#D91515] border-[#D91515] text-white glow-red'
+                  : 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-white hover:border-[#F3B334]/50'
               }`}
             >
               {type}
@@ -96,7 +96,7 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
             <button
               key={item.image}
               onClick={() => setLightbox(item)}
-              className="group relative w-full mb-4 sm:mb-5 break-inside-avoid rounded-2xl overflow-hidden bg-white/5 border border-white/5 hover:border-[#F3B334]/40 transition-all duration-300 block"
+              className="hud-card group relative w-full mb-4 sm:mb-5 break-inside-avoid overflow-hidden hover:border-[#F3B334]/60 transition-all duration-300 block text-left"
             >
               <img
                 src={item.image}
@@ -119,8 +119,8 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
                 </div>
               </div>
               {/* Category badge (always visible) */}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0C0C0C]/70 backdrop-blur-sm border border-white/10">
-                <span className="text-[10px] font-medium text-[#F3B334] uppercase tracking-wider">
+              <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#0C0C0C]/85 backdrop-blur-sm border border-white/15">
+                <span className="text-[10px] font-semibold text-[#F3B334] uppercase tracking-[0.18em]">
                   {item.category}
                 </span>
               </div>

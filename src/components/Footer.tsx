@@ -34,7 +34,7 @@ export default function Footer({ onJoinClick }: FooterProps) {
           </p>
           <button
             onClick={onJoinClick}
-            className="mt-8 px-10 py-4 rounded-full bg-[#D91515] text-white font-semibold text-lg hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red transform hover:scale-105"
+            className="mt-8 px-10 py-4 bg-[#D91515] border border-[#D91515] text-white font-bold text-sm uppercase tracking-[0.2em] hover:bg-[#F3B334] hover:border-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red"
           >
             Join the Community
           </button>
@@ -69,9 +69,10 @@ export default function Footer({ onJoinClick }: FooterProps) {
             <ul className="space-y-2.5">
               {[
                 { label: 'Home', id: '#home' },
-                { label: 'About Us', id: '#about' },
-                { label: 'Gallery', id: '#gallery' },
                 { label: 'Events', id: '#events' },
+                { label: 'About Us', id: '#about' },
+                { label: 'Chapters', id: '#chapters' },
+                { label: 'Gallery', id: '#gallery' },
               ].map((link) => (
                 <li key={link.id}>
                   <a
@@ -191,10 +192,14 @@ export default function Footer({ onJoinClick }: FooterProps) {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-600 flex items-center gap-1.5 text-center">
-            Made with <Heart size={12} className="text-[#D91515] fill-current" /> by the OAC community · © 2020–2026 Odisha Anime Community
-          </p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-gray-500 flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+            <span className="flex items-center gap-1.5">
+              Made with <Heart size={12} className="text-[#D91515] fill-current" /> and ☕ by Odisha Anime Community and Crystal Studio Labs
+            </span>
+            <span className="hidden sm:inline text-gray-700">|</span>
+            <span>© 2020–2026 Odisha Anime Community. All rights reserved.</span>
+          </div>
           <button
             onClick={scrollToTop}
             className="flex items-center gap-2 text-xs text-gray-500 hover:text-[#F3B334] transition-colors"

@@ -60,16 +60,16 @@ export default function About() {
         </div>
 
         {/* Stats bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-20">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-16">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="text-center p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/5 hover:border-[#F3B334]/30 transition-all duration-300 group"
+              className="hud-card text-center p-6 hover:border-[#F3B334]/40 transition-all duration-300 group"
             >
-              <p className="font-display text-4xl sm:text-5xl text-[#F3B334] group-hover:scale-110 transition-transform">
+              <p className="font-display text-4xl sm:text-5xl text-[#F3B334] group-hover:scale-105 transition-transform">
                 {stat.value}
               </p>
-              <p className="mt-2 text-xs sm:text-sm text-gray-500 uppercase tracking-wider">
+              <p className="mt-2 text-xs text-gray-400 uppercase tracking-[0.2em]">
                 {stat.label}
               </p>
             </div>
@@ -77,19 +77,19 @@ export default function About() {
         </div>
 
         {/* Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {pillars.map((pillar, i) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.title}
-                className="group p-6 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/5 hover:border-[#D91515]/40 hover:bg-white/[0.05] transition-all duration-300 transform hover:-translate-y-2"
+                className="hud-card group p-6 hover:border-[#D91515]/50 transition-all duration-300 transform hover:-translate-y-1.5"
                 style={{ animationDelay: `${i * 0.1}s` }}
               >
-                <div className="w-14 h-14 rounded-xl bg-[#D91515]/10 flex items-center justify-center mb-5 group-hover:bg-[#D91515]/20 transition-colors">
-                  <Icon size={28} className="text-[#D91515] group-hover:text-[#F3B334] transition-colors" />
+                <div className="w-12 h-12 border border-[#D91515]/40 bg-[#D91515]/10 flex items-center justify-center mb-5 group-hover:bg-[#D91515]/20 transition-colors">
+                  <Icon size={24} className="text-[#D91515] group-hover:text-[#F3B334] transition-colors" />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{pillar.title}</h3>
+                <h3 className="text-base font-bold uppercase tracking-wider text-white mb-2">{pillar.title}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed">{pillar.desc}</p>
               </div>
             );
@@ -97,12 +97,12 @@ export default function About() {
         </div>
 
         {/* Mission statement */}
-        <div className="mt-20 relative">
-          <div className="relative p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#D91515]/10 via-[#0C0C0C] to-[#F3B334]/10 border border-white/5 overflow-hidden">
+        <div className="mt-16 relative">
+          <div className="hud-card relative p-8 sm:p-12 overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#F3B334]/5 rounded-full blur-[80px]" />
             <div className="relative flex flex-col md:flex-row items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D91515] to-[#F3B334] flex items-center justify-center flex-shrink-0">
-                <Heart size={32} className="text-white" />
+              <div className="w-14 h-14 bg-gradient-to-br from-[#D91515] to-[#F3B334] flex items-center justify-center flex-shrink-0">
+                <Heart size={28} className="text-white" />
               </div>
               <div>
                 <h3 className="font-display text-2xl sm:text-3xl text-white mb-3">

@@ -8,9 +8,10 @@ interface NavbarProps {
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Gallery', href: '#gallery' },
   { label: 'Events', href: '#events' },
+  { label: 'About', href: '#about' },
+  { label: 'Chapters', href: '#chapters' },
+  { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#footer' },
 ];
 
@@ -36,8 +37,8 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-black/80 backdrop-blur-xl border-b border-white/5 py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-[#0C0C0C]/95 backdrop-blur-xl border-b border-white/10 py-3'
+          : 'bg-gradient-to-b from-[#0C0C0C]/80 to-transparent py-4'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
@@ -63,7 +64,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-7">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -72,7 +73,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className="text-sm font-medium text-gray-300 hover:text-[#F3B334] transition-colors relative group"
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-300 hover:text-[#F3B334] transition-colors relative group py-1"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D91515] group-hover:w-full transition-all duration-300" />
@@ -84,7 +85,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
         {/* Join Button (desktop only) */}
         <button
           onClick={onJoinClick}
-          className="hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-[#D91515] text-white text-sm font-semibold hover:bg-[#F3B334] hover:text-white transition-all duration-300 glow-red"
+          className="hidden md:inline-flex items-center px-5 py-2.5 bg-[#D91515] border border-[#D91515] text-white text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#F3B334] hover:border-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red"
         >
           Join the Family
         </button>
