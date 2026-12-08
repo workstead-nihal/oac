@@ -180,6 +180,7 @@ export const LINK_ITEMS: LinkItem[] = [
     url: '#sub-divisions',
     badge: '📍 OAC SUB DIVISIONS',
     badgeColor: 'emerald',
+    thumbnailUrl: '/images/oac-logo-badge.png',
     isFeatured: false,
     highlightGlow: true,
     actionText: 'Explore Regions',
