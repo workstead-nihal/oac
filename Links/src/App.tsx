@@ -8,7 +8,7 @@ import Footer from './components/Footer';
 import QRCodeModal from './components/QRCodeModal';
 import ShareModal from './components/ShareModal';
 import Toast from './components/Toast';
-import { LINK_ITEMS } from './data/links';
+import { LINK_ITEMS, SUB_DIVISION_LINKS } from './data/links';
 import { getAssetUrl } from './utils/assets';
 import { Radio, Sparkles, Camera, ArrowLeft } from 'lucide-react';
 
@@ -19,6 +19,7 @@ export default function App() {
   const [currentUrl, setCurrentUrl] = useState('https://joinoac.in/links/');
   const [redirectingTo, setRedirectingTo] = useState<string | null>(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
+  const [showSubDivisions, setShowSubDivisions] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -26,6 +27,7 @@ export default function App() {
 
       const syncHash = () => {
         setShowComingSoon(window.location.hash === '#coming-soon');
+        setShowSubDivisions(window.location.hash === '#sub-divisions');
       };
       syncHash();
       window.addEventListener('hashchange', syncHash);
@@ -34,7 +36,7 @@ export default function App() {
       const params = new URLSearchParams(window.location.search);
       const goTarget = params.get('go') || window.location.hash.replace('#', '');
       
-      if (goTarget && goTarget !== 'coming-soon') {
+      if (goTarget && goTarget !== 'coming-soon' && goTarget !== 'sub-divisions') {
         const found = LINK_ITEMS.find(
           (item) =>
             item.id.toLowerCase().includes(goTarget.toLowerCase()) ||
@@ -59,6 +61,79 @@ export default function App() {
       setToastMessage(null);
     }, 2500);
   };
+
+  // If viewing OAC Sub Divisions (#sub-divisions)
+  if (showSubDivisions) {
+    return (
+      <div className="relative min-h-screen min-h-[100dvh] bg-[#0C0C0C] text-[#F5F5F5] overflow-x-hidden selection:bg-[#D91515]/40 selection:text-[#F3B334] flex flex-col">
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src={getAssetUrl('/images/akihabara-bg.jpg')}
+            alt="Akihabara neon street scene"
+            className="w-full h-full object-cover opacity-25 scale-105"
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0C0C0C]/85 via-[#0C0C0C]/75 to-[#0C0C0C]" />
+          <div className="absolute inset-0 hero-grid-overlay" />
+          <div className="absolute inset-0 noise-texture opacity-[0.035]" />
+        </div>
+
+        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#10B981]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#059669]/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#10B981]/20 via-[#34D399]/10 to-transparent blur-[90px] pointer-events-none" />
+
+        <ParticleBackground />
+
+        <header className="relative z-10 w-full max-w-xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-4 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => {
+              window.location.hash = '';
+              setShowSubDivisions(false);
+            }}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-gray-200 hover:text-[#34D399] transition-all cursor-pointer min-h-[36px]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Link Hub</span>
+          </button>
+
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#10B981]/30 text-[10px] xs:text-[11px] font-mono text-[#34D399] shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34D399]" />
+            </span>
+            <span>OAC SUB DIVISIONS</span>
+          </div>
+        </header>
+
+        <main className="relative z-10 w-full max-w-xl mx-auto px-3.5 sm:px-6 pb-12 flex-1 flex flex-col items-center">
+          <div className="text-center mt-6 mb-5">
+            <h1 className="font-display text-3xl sm:text-4xl text-white tracking-wide">
+              OAC SUB DIVISIONS
+            </h1>
+            <p className="text-xs sm:text-sm text-gray-300 mt-1.5 max-w-md mx-auto">
+              Join your city or region&apos;s official Odisha Anime Community WhatsApp group.
+            </p>
+          </div>
+
+          <section
+            aria-label="OAC Sub Divisions Regional WhatsApp Groups"
+            className="w-full space-y-3.5 mt-2"
+          >
+            {SUB_DIVISION_LINKS.map((link, index) => (
+              <LinkCard key={link.id} link={link} index={index} />
+            ))}
+          </section>
+
+          <div className="w-full">
+            <Footer />
+          </div>
+        </main>
+
+        <Toast message={toastMessage} />
+      </div>
+    );
+  }
 
   // If viewing the Coming Soon page (#coming-soon)
   if (showComingSoon) {
