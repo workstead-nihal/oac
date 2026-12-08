@@ -235,13 +235,13 @@ export default function App() {
           </div>
         </a>
 
-        {/* Official Hub Live Badge */}
-        <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] xs:text-[11px] font-mono text-gray-300 shadow-sm">
+        {/* Official Hub Live Badge (Holiday × Dooms Day Edition) */}
+        <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#10B981]/30 text-[10px] xs:text-[11px] font-mono text-gray-200 shadow-sm">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D91515] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F3B334]" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34D399]" />
           </span>
-          <span>OFFICIAL HUB</span>
+          <span>❄️ HOLIDAY × DOOMS DAY</span>
         </div>
       </header>
 

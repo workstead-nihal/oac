@@ -62,8 +62,9 @@ export default function ParticleBackground() {
     const colors = [
       'rgba(255, 255, 255, ',  // Crisp Snow White
       'rgba(226, 232, 240, ',  // Frost Silver
-      'rgba(186, 230, 253, ',  // Ice Blue
-      'rgba(167, 243, 208, ',  // Subtle Doomsday Emerald Frost
+      'rgba(167, 243, 208, ',  // Doomsday Emerald Frost
+      'rgba(250, 204, 21, ',   // New Year Gold Sparkle
+      'rgba(239, 68, 68, ',    // Christmas Holly Crimson
     ];
 
     for (let i = 0; i < particleCount; i++) {
