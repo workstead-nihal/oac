@@ -60,31 +60,31 @@ export default function ParticleBackground() {
     const particleCount = Math.min(Math.floor(width / 28), 50);
 
     const colors = [
-      'rgba(217, 21, 21, ',   // OAC Crimson Red
-      'rgba(243, 179, 52, ',  // OAC Radiant Gold
-      'rgba(255, 120, 120, ', // Sakura Rose
-      'rgba(255, 220, 120, ', // Amber glow
+      'rgba(255, 255, 255, ',  // Crisp Snow White
+      'rgba(226, 232, 240, ',  // Frost Silver
+      'rgba(186, 230, 253, ',  // Ice Blue
+      'rgba(167, 243, 208, ',  // Subtle Doomsday Emerald Frost
     ];
 
     for (let i = 0; i < particleCount; i++) {
       const typeRand = Math.random();
       const type: 'petal' | 'spark' | 'ring' =
-        typeRand > 0.45 ? 'petal' : typeRand > 0.15 ? 'spark' : 'ring';
-      const baseOpacity = Math.random() * 0.4 + 0.2;
+        typeRand > 0.35 ? 'spark' : typeRand > 0.15 ? 'petal' : 'ring';
+      const baseOpacity = Math.random() * 0.5 + 0.25;
 
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 6 + 3,
-        speedX: (Math.random() - 0.5) * 0.6,
-        speedY: type === 'spark' ? -(Math.random() * 0.8 + 0.3) : Math.random() * 0.9 + 0.4,
+        size: Math.random() * 3.5 + 1.5,
+        speedX: (Math.random() - 0.5) * 0.4,
+        speedY: Math.random() * 1.1 + 0.45,
         opacity: baseOpacity,
         baseOpacity,
         color: colors[Math.floor(Math.random() * colors.length)],
         rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 2,
-        swaySpeed: Math.random() * 0.02 + 0.01,
-        swayDistance: Math.random() * 25 + 10,
+        rotationSpeed: (Math.random() - 0.5) * 1.2,
+        swaySpeed: Math.random() * 0.02 + 0.008,
+        swayDistance: Math.random() * 20 + 8,
         swayOffset: Math.random() * 100,
         type,
       });
