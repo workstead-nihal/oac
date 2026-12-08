@@ -53,7 +53,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
           aria-label="OAC Home"
         >
           <img src={logo} alt="Odisha Anime Community logo" className="w-24 h-14 object-contain group-hover:scale-105 transition-transform" />
-          <div className="hidden sm:block">
+          <div className="hidden lg:block">
             <p className="font-display text-lg leading-none text-white tracking-wide">
               ODISHA ANIME
             </p>
@@ -64,7 +64,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-7">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-7">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
