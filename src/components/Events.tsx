@@ -271,14 +271,15 @@ export default function Events({ onJoinClick }: EventProps) {
           ))}
         </div>
 
-        {/* Marquee strip */}
+        {/* Dual-track Marquee strips */}
         <div
-          className="mt-14 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] py-5"
+          className="mt-14 space-y-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] py-5"
           style={{
             maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
             WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
           }}
         >
+          {/* Track 1: OAC Branches & Events */}
           <div className="flex animate-marquee hover:[animation-play-state:paused] whitespace-nowrap">
             {[...Array(2)].map((_, dup) => (
               <div key={dup} className="flex items-center gap-8 px-4">
@@ -297,6 +298,33 @@ export default function Events({ onJoinClick }: EventProps) {
                     <span className={idx % 3 === 0 ? 'text-[#34D399]' : idx % 3 === 1 ? 'text-[#F3B334]' : 'text-[#D91515]'}>
                       /
                     </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Track 2 (Reverse): Fandoms, Culture & Vibes */}
+          <div
+            className="flex animate-marquee hover:[animation-play-state:paused] whitespace-nowrap"
+            style={{ animationDirection: 'reverse', animationDuration: '32s' }}
+          >
+            {[...Array(2)].map((_, dup) => (
+              <div key={dup} className="flex items-center gap-8 px-4">
+                {[
+                  'One Piece',
+                  'Jujutsu Kaisen',
+                  'Demon Slayer',
+                  'Attack on Titan',
+                  'Chainsaw Man',
+                  'Studio Ghibli',
+                  'Tekken & Fighting Games',
+                  'J-Rock & City Pop',
+                  'Manga & Light Novels',
+                ].map((topic, idx) => (
+                  <span key={topic} className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-gray-400/80 flex items-center gap-8">
+                    {topic}
+                    <span className={idx % 2 === 0 ? 'text-[#F3B334]/70' : 'text-[#34D399]/70'}>✦</span>
                   </span>
                 ))}
               </div>

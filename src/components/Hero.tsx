@@ -103,15 +103,15 @@ export default function Hero({ onJoinClick }: HeroProps) {
         </h1>
 
         {/* Multi-Language Typing Subtitle */}
-        <div className="mt-4 min-h-[2rem] flex items-center justify-center animate-fade-in">
-          <p className="text-sm sm:text-base font-mono text-gray-300 tracking-wide">
+        <div className="mt-3 flex justify-center animate-fade-in">
+          <p className="inline-flex items-center justify-center min-h-[2.25rem] px-4 py-1 rounded-full bg-white/[0.03] border border-white/10 text-sm sm:text-base font-mono text-gray-200 tracking-wide">
             <span>{typedText}</span>
             <span className="inline-block w-0.5 h-4 ml-1 align-middle bg-[#F3B334] animate-pulse" aria-hidden="true" />
           </p>
         </div>
 
         {/* Tagline */}
-        <p className="mt-6 text-lg sm:text-xl md:text-2xl text-gray-300 font-light max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '0.15s' }}>
+        <p className="mt-4 text-lg sm:text-xl md:text-2xl text-gray-300 font-light max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '0.15s' }}>
           You didn't just find a community.{' '}
           <br className="hidden sm:block" />
           You found your <span className="text-[#F3B334] font-medium">family</span>.
