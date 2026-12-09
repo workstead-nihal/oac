@@ -1,4 +1,5 @@
 import { Gamepad2, Sparkles, Palette, ArrowRight } from 'lucide-react';
+import SnowDrift from '@/components/SnowDrift';
 
 const LINKS_PAGE_URL = 'https://joinoac.in/links/';
 
@@ -68,13 +69,14 @@ export default function Branches() {
 
         {/* 3-column Branch cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {branches.map((branch) => {
+          {branches.map((branch, idx) => {
             const Icon = branch.icon;
             return (
               <div
                 key={branch.name}
                 className={`group relative flex flex-col justify-between p-7 sm:p-8 rounded-2xl bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 ${branch.cardHover} transition-all duration-300 hover:-translate-y-1.5`}
               >
+                <SnowDrift variant={idx === 0 ? 'left' : idx === 1 ? 'center' : 'right'} />
                 <div>
                   {/* Header row: icon + category badge */}
                   <div className="flex items-center justify-between gap-3 mb-6">

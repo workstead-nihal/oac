@@ -1,5 +1,6 @@
 import { Instagram, Youtube, Mail, MapPin, Heart, ArrowUp } from 'lucide-react';
 import logo from '../../images/brand/oac-logo-transparent.png';
+import SnowDrift from '@/components/SnowDrift';
 
 interface FooterProps {
   onJoinClick: () => void;
@@ -34,8 +35,9 @@ export default function Footer({ onJoinClick }: FooterProps) {
           </p>
           <button
             onClick={onJoinClick}
-            className="mt-8 px-10 py-4 rounded-full bg-[#D91515] text-white font-semibold text-lg hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red transform hover:scale-105"
+            className="relative mt-8 px-10 py-4 rounded-full bg-[#D91515] text-white font-semibold text-lg hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red transform hover:scale-105"
           >
+            <SnowDrift variant="pill" className="left-6" />
             Join the Community
           </button>
         </div>

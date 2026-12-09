@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Calendar, MapPin, Sparkles } from 'lucide-react';
+import SnowDrift from '@/components/SnowDrift';
 
 interface HeroProps {
   onJoinClick: () => void;
@@ -126,14 +127,16 @@ export default function Hero({ onJoinClick }: HeroProps) {
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up" style={{ animationDelay: '0.45s' }}>
           <button
             onClick={onJoinClick}
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#D91515] text-white font-semibold text-base hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red transform hover:scale-105"
+            className="relative w-full sm:w-auto px-8 py-4 rounded-full bg-[#D91515] text-white font-semibold text-base hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red transform hover:scale-105"
           >
+            <SnowDrift variant="pill" />
             Join the Community
           </button>
           <button
             onClick={scrollToAbout}
-            className="w-full sm:w-auto px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-base hover:border-[#F3B334] hover:text-[#F3B334] transition-all duration-300"
+            className="relative w-full sm:w-auto px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-base hover:border-[#F3B334] hover:text-[#F3B334] transition-all duration-300"
           >
+            <SnowDrift variant="pill" className="left-auto right-5" />
             Discover More
           </button>
         </div>

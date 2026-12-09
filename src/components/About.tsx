@@ -1,4 +1,5 @@
 import { Users, Palette, Gamepad2, Music, Heart, Sparkles } from 'lucide-react';
+import SnowDrift from '@/components/SnowDrift';
 
 const pillars = [
   {
@@ -87,9 +88,10 @@ export default function About() {
             return (
               <div
                 key={pillar.title}
-                className="group p-6 rounded-2xl bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 hover:border-[#10B981]/40 hover:bg-white/[0.06] transition-all duration-300 transform hover:-translate-y-2"
+                className="relative group p-6 rounded-2xl bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 hover:border-[#10B981]/40 hover:bg-white/[0.06] transition-all duration-300 transform hover:-translate-y-2"
                 style={{ animationDelay: `${i * 0.1}s` }}
               >
+                {i % 2 === 0 && <SnowDrift variant={i === 0 ? 'left' : 'right'} />}
                 <div className="flex items-center justify-between gap-2 mb-5">
                   <div className="w-12 h-12 rounded-xl bg-[#D91515]/15 border border-[#D91515]/25 flex items-center justify-center group-hover:bg-[#D91515]/25 transition-colors">
                     <Icon size={24} className="text-[#D91515] group-hover:text-[#F3B334] transition-colors" />

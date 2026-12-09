@@ -1,6 +1,7 @@
 // Purpose: show OAC gatherings with a featured spotlight card and horizontal carousel for additional events.
 import { useRef } from 'react';
 import { Calendar, MapPin, Clock, ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import SnowDrift from '@/components/SnowDrift';
 
 interface EventProps {
   onJoinClick: () => void;
@@ -99,8 +100,12 @@ export default function Events({ onJoinClick }: EventProps) {
         </div>
 
         {/* Featured Spotlight Banner */}
-        <div className="relative p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#10B981]/15 via-[#0C0C0C] to-[#D91515]/10 border border-[#10B981]/35 hover:border-[#10B981]/60 transition-all duration-300 mb-12 overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#10B981]/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="relative p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#10B981]/15 via-[#0C0C0C] to-[#D91515]/10 border border-[#10B981]/35 hover:border-[#10B981]/60 transition-all duration-300 mb-12">
+          <SnowDrift variant="left" />
+          <SnowDrift variant="right" className="hidden sm:block" />
+          <div className="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#10B981]/10 rounded-full blur-[80px]" />
+          </div>
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -144,8 +149,9 @@ export default function Events({ onJoinClick }: EventProps) {
                     href={featuredEvent.ticketUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#D91515] px-6 py-3 text-sm font-semibold text-white hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-colors glow-red"
+                    className="relative w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#D91515] px-6 py-3 text-sm font-semibold text-white hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-colors glow-red"
                   >
+                    <SnowDrift variant="pill" />
                     {featuredEvent.ticketLabel || 'Book Tickets'}
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
