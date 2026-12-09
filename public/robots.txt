@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joinoac.in/sitemap.xml
+# AI / Answer Engine context: https://joinoac.in/llms.txt

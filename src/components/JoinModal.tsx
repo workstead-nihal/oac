@@ -184,13 +184,15 @@ export default function JoinModal({ isOpen, onClose }: JoinModalProps) {
       onClick={handleClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0B0D0C] border border-white/15 shadow-[0_0_60px_rgba(16,185,129,0.12)] animate-scale-in [scrollbar-width:thin]"
+        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl bg-[#0B0D0C] border border-white/15 shadow-[0_0_60px_rgba(16,185,129,0.12)] animate-scale-in [scrollbar-width:thin]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle noise & Doomsday ambient glow */}
-        <div className="absolute inset-0 noise-texture opacity-[0.025] pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#10B981]/10 rounded-full blur-[80px] pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-[#D91515]/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+          <div className="absolute inset-0 noise-texture opacity-[0.025]" />
+          <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#10B981]/10 rounded-full blur-[80px]" />
+          <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-[#D91515]/10 rounded-full blur-[80px]" />
+        </div>
 
         {/* Header gradient bar */}
         <div className="sticky top-0 z-20 h-1.5 bg-gradient-to-r from-[#10B981] via-[#F3B334] to-[#D91515]" />
@@ -229,10 +231,10 @@ export default function JoinModal({ isOpen, onClose }: JoinModalProps) {
           ) : !selectedForm ? (
             <>
               {/* Form selection */}
-              <div className="text-center mb-7">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10B981]/10 border border-[#10B981]/25 mb-4">
-                  <Sparkles size={13} className="text-[#34D399]" />
-                  <span className="text-[11px] text-[#34D399] font-semibold uppercase tracking-[0.2em]">
+              <div className="text-center mb-7 px-8 sm:px-0">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/25 mb-4">
+                  <Sparkles size={12} className="text-[#34D399]" />
+                  <span className="text-[10px] sm:text-[11px] text-[#34D399] font-semibold uppercase tracking-[0.16em]">
                     Step 1 of 2 · Choose Track
                   </span>
                 </div>
@@ -300,7 +302,7 @@ export default function JoinModal({ isOpen, onClose }: JoinModalProps) {
           ) : (
             <>
               {/* Form top bar */}
-              <div className="flex items-center justify-between gap-3 mb-5 pr-10">
+              <div className="flex items-center justify-between gap-3 mb-5 pr-12">
                 <button
                   onClick={handleBack}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"

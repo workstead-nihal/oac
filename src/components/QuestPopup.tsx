@@ -162,6 +162,18 @@ export default function QuestPopup() {
   const [isCompletedToday, setIsCompletedToday] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        setShowNotification(true);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [isOpen]);
+
+  useEffect(() => {
     let hideTimer: ReturnType<typeof setTimeout>;
     if (showNotification) {
       hideTimer = setTimeout(() => {
@@ -259,12 +271,14 @@ export default function QuestPopup() {
           }}
         >
           <div
-            className="relative w-full max-w-[92vw] sm:max-w-md bg-[#0B0D0C]/95 backdrop-blur-2xl border border-white/15 rounded-3xl shadow-[0_0_50px_rgba(16,185,129,0.14)] overflow-hidden animate-scale-in"
+            className="relative w-full max-w-[92vw] sm:max-w-md max-h-[90vh] overflow-y-auto overflow-x-hidden bg-[#0B0D0C]/95 backdrop-blur-2xl border border-white/15 rounded-3xl shadow-[0_0_50px_rgba(16,185,129,0.14)] animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Subtle ambient Doomsday glow */}
-            <div className="absolute -top-20 -right-20 w-44 h-44 bg-[#10B981]/10 rounded-full blur-[70px] pointer-events-none" />
-            <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#D91515]/10 rounded-full blur-[70px] pointer-events-none" />
+            <div className="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+              <div className="absolute -top-20 -right-20 w-44 h-44 bg-[#10B981]/10 rounded-full blur-[70px]" />
+              <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#D91515]/10 rounded-full blur-[70px]" />
+            </div>
 
             {/* Top accent bar */}
             <div
@@ -281,7 +295,7 @@ export default function QuestPopup() {
                 setIsOpen(false);
                 setShowNotification(true);
               }}
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-[#D91515] hover:border-[#D91515] flex items-center justify-center text-gray-400 hover:text-white transition-colors z-10"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-[#D91515] hover:border-[#D91515] flex items-center justify-center text-gray-400 hover:text-white transition-colors z-30"
             >
               <X size={18} />
             </button>
@@ -289,9 +303,11 @@ export default function QuestPopup() {
             <div className="relative z-10 p-6 sm:p-8">
               {questState === 'question' && (
                 <div className="animate-fade-in mt-1">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D91515]/15 border border-[#D91515]/30 text-[#ff6b6b] font-semibold tracking-widest uppercase text-[11px] mb-4">
-                    <Scroll size={13} />
-                    <span>{questionOffset === 0 ? 'Daily Quest' : 'Bonus Quest'}</span>
+                  <div className="pr-10 mb-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D91515]/15 border border-[#D91515]/30 text-[#ff6b6b] font-semibold tracking-widest uppercase text-[11px]">
+                      <Scroll size={13} />
+                      <span>{questionOffset === 0 ? 'Daily Quest' : 'Bonus Quest'}</span>
+                    </div>
                   </div>
 
                   <h3 className="text-lg sm:text-xl font-semibold text-white mb-6 leading-snug">
