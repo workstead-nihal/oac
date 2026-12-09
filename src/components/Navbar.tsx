@@ -8,9 +8,9 @@ interface NavbarProps {
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Events', href: '#events' },
   { label: 'About', href: '#about' },
-  { label: 'Chapters', href: '#chapters' },
+  { label: 'Branches', href: '#branches' },
+  { label: 'Events', href: '#events' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#footer' },
 ];
@@ -37,8 +37,8 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-[#0C0C0C]/95 backdrop-blur-xl border-b border-white/10 py-3'
-          : 'bg-gradient-to-b from-[#0C0C0C]/80 to-transparent py-4'
+          ? 'bg-black/80 backdrop-blur-xl border-b border-white/5 py-3'
+          : 'bg-transparent py-5'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
@@ -53,7 +53,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
           aria-label="OAC Home"
         >
           <img src={logo} alt="Odisha Anime Community logo" className="w-24 h-14 object-contain group-hover:scale-105 transition-transform" />
-          <div className="hidden lg:block">
+          <div className="hidden sm:block">
             <p className="font-display text-lg leading-none text-white tracking-wide">
               ODISHA ANIME
             </p>
@@ -64,7 +64,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-5 lg:gap-7">
+        <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -73,7 +73,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-300 hover:text-[#F3B334] transition-colors relative group py-1"
+                className="text-sm font-medium text-gray-300 hover:text-[#F3B334] transition-colors relative group"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D91515] group-hover:w-full transition-all duration-300" />
@@ -85,7 +85,7 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
         {/* Join Button (desktop only) */}
         <button
           onClick={onJoinClick}
-          className="hidden md:inline-flex items-center px-5 py-2.5 bg-[#D91515] border border-[#D91515] text-white text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#F3B334] hover:border-[#F3B334] hover:text-[#0C0C0C] transition-all duration-300 glow-red"
+          className="hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-[#D91515] text-white text-sm font-semibold hover:bg-[#F3B334] hover:text-white transition-all duration-300 glow-red"
         >
           Join the Family
         </button>
