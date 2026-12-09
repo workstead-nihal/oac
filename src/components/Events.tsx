@@ -25,6 +25,8 @@ const events: EventItem[] = [
     location: 'Bhubaneswar, Odisha (TBA)',
     time: 'TBA',
     desc: 'Join the OAC squad for a DoomsDay-themed anime & movie screening meetup — big-screen hype, cosplay, community hangouts, and winter vibes with the family.',
+    ticketUrl: 'https://joinoac.in/links/',
+    ticketLabel: 'Join Group',
     tag: 'DoomsDay Special',
     featured: true,
   },
