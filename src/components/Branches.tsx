@@ -126,6 +126,48 @@ export default function Branches() {
             );
           })}
         </div>
+
+        {/* Fandoms, Gaming & Creator Marquee */}
+        <div
+          className="mt-14 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] py-4"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          }}
+        >
+          <div
+            className="flex animate-marquee hover:[animation-play-state:paused] whitespace-nowrap"
+            style={{ animationDirection: 'reverse', animationDuration: '34s' }}
+          >
+            {[...Array(2)].map((_, dup) => (
+              <div key={dup} className="flex items-center gap-8 px-4">
+                {[
+                  'Tekken 8',
+                  'Valorant',
+                  'Genshin Impact',
+                  'Street Fighter 6',
+                  'Elden Ring',
+                  'One Piece',
+                  'Jujutsu Kaisen',
+                  'Demon Slayer',
+                  'Cosplay Craft',
+                  'Digital & Manga Art',
+                  'J-Rock & City Pop',
+                ].map((topic, idx) => (
+                  <span
+                    key={topic}
+                    className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-gray-300/80 flex items-center gap-8"
+                  >
+                    {topic}
+                    <span className={idx % 3 === 0 ? 'text-[#D91515]' : idx % 3 === 1 ? 'text-[#F3B334]' : 'text-[#34D399]'}>
+                      ✦
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
