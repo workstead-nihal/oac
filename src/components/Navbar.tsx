@@ -102,9 +102,9 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
         </button>
       </nav>
 
-      {/* Mobile menu - FIXED Liquid Glass Background using safe Tailwind classes (bg-black/90 + backdrop-blur-2xl) */}
+      {/* Mobile menu - FIXED Liquid Glass Background using safe Tailwind classes */}
       {mobileOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 h-screen bg-black/90 backdrop-blur-2xl border-t border-white/10 shadow-2xl">
+        <div className="md:hidden absolute top-full left-0 right-0 h-screen bg-[#0C0C0C]/95 backdrop-blur-2xl border-t border-white/10 shadow-2xl">
           <ul className="flex flex-col p-6 gap-2">
             {navLinks.map((link, index) => (
               <li 

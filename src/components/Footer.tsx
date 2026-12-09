@@ -193,8 +193,11 @@ export default function Footer({ onJoinClick }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-600 flex items-center gap-1.5 text-center">
-            Made with <Heart size={12} className="text-[#D91515] fill-current" /> by the OAC community · © 2020–2026 Odisha Anime Community
+          <p className="text-xs text-gray-600 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center">
+            <span className="inline-flex items-center gap-1.5">
+              Made with <Heart size={12} className="text-[#D91515] fill-current flex-shrink-0" /> by the OAC community
+            </span>
+            <span>· © 2020–2026 Odisha Anime Community</span>
           </p>
           <button
             onClick={scrollToTop}
