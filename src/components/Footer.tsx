@@ -207,7 +207,15 @@ export default function Footer({ onJoinClick }: FooterProps) {
             <p className="inline-flex flex-wrap items-center justify-center gap-1.5">
               <span>Made with</span>
               <Heart size={12} className="text-[#D91515] fill-current flex-shrink-0" aria-label="love" />
-              <span>and ☕ by Odisha Anime Community and Crystal Studio Labs</span>
+              <span>and ☕ by Odisha Anime Community and</span>
+              <a
+                href="https://github.com/Crystal-Studio-Labs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F3B334] hover:underline font-medium"
+              >
+                Crystal Studio Labs
+              </a>
             </p>
             <p className="text-gray-500">© 2020–2026 Odisha Anime Community. All rights reserved.</p>
           </div>

@@ -6,11 +6,11 @@ interface HeroProps {
 }
 
 const COMMUNITY_TRANSLATIONS = [
-  { text: 'オディシャ・アニメ・コミュニティ', nativeName: '日本語' },
-  { text: 'ଓଡ଼ିଶା ଆନିମେ କମ୍ୟୁନିଟି', nativeName: 'ଓଡ଼ିଆ' },
-  { text: 'Odisha Anime Community', nativeName: 'English' },
-  { text: 'ओडिशा एनिमे कम्युनिटी', nativeName: 'हिन्दी' },
-  { text: '오디샤 애니메 커뮤니티', nativeName: '한국어' },
+  'オディシャ・アニメ・コミュニティ',
+  'ଓଡ଼ିଶା ଆନିମେ କମ୍ୟୁନିଟି',
+  'Odisha Anime Community',
+  'ओडिशा एनिमे कम्युनिटी',
+  '오디샤 애니메 커뮤니티',
 ];
 
 function getGraphemes(text: string): string[] {
@@ -33,7 +33,7 @@ export default function Hero({ onJoinClick }: HeroProps) {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const currentTranslation = COMMUNITY_TRANSLATIONS[langIndex] ?? COMMUNITY_TRANSLATIONS[0];
-  const clusters = useMemo(() => getGraphemes(currentTranslation.text), [currentTranslation.text]);
+  const clusters = useMemo(() => getGraphemes(currentTranslation), [currentTranslation]);
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
@@ -103,10 +103,7 @@ export default function Hero({ onJoinClick }: HeroProps) {
         </h1>
 
         {/* Multi-Language Typing Subtitle */}
-        <div className="mt-4 min-h-[2rem] flex items-center justify-center gap-2.5 animate-fade-in">
-          <span className="px-2 py-0.5 rounded bg-[#10B981]/15 border border-[#10B981]/30 text-[10px] font-mono text-[#34D399] uppercase tracking-wider">
-            {currentTranslation.nativeName}
-          </span>
+        <div className="mt-4 min-h-[2rem] flex items-center justify-center animate-fade-in">
           <p className="text-sm sm:text-base font-mono text-gray-300 tracking-wide">
             <span>{typedText}</span>
             <span className="inline-block w-0.5 h-4 ml-1 align-middle bg-[#F3B334] animate-pulse" aria-hidden="true" />
