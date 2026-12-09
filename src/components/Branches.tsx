@@ -1,8 +1,6 @@
 import { Gamepad2, Sparkles, Palette, ArrowRight } from 'lucide-react';
 
-interface BranchesProps {
-  onJoinClick: () => void;
-}
+const LINKS_PAGE_URL = 'https://joinoac.in/links/';
 
 const branches = [
   {
@@ -43,7 +41,7 @@ const branches = [
 /**
  * Showcases OAC's three specialized community branches: Otaku Arena, Coslabs, and Odisha Art Division.
  */
-export default function Branches({ onJoinClick }: BranchesProps) {
+export default function Branches() {
   return (
     <section
       id="branches"
@@ -115,13 +113,15 @@ export default function Branches({ onJoinClick }: BranchesProps) {
                 </div>
 
                 {/* Action */}
-                <button
-                  onClick={onJoinClick}
+                <a
+                  href={LINKS_PAGE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#F3B334] transition-colors pt-4 border-t border-white/5"
                 >
                   <span>Get Involved with {branch.name}</span>
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </button>
+                </a>
               </div>
             );
           })}

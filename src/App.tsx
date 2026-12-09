@@ -35,7 +35,7 @@ export default function App() {
       <main>
         <Hero onJoinClick={handleJoinClick} />
         <About />
-        <Branches onJoinClick={handleJoinClick} />
+        <Branches />
         <Events onJoinClick={handleJoinClick} />
         {/* Added the onJoinClick prop here so the modal/redirect triggers! */}
         <Gallery onJoinClick={handleJoinClick} />
