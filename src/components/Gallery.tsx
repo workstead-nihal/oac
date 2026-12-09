@@ -1,48 +1,13 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { X, ZoomIn, ChevronLeft, ChevronRight, Instagram } from 'lucide-react';
+import { galleryItems, type GalleryItem } from '@/data/gallery';
 
-interface GalleryItem {
-  image: string;
-  title: string;
-  category: string;
-  credit?: string;
-  instagram?: string;
-  large: string;
-}
+type FilterType = 'All' | 'Cosplay' | 'Art' | 'Events' | 'Gaming';
 
-const images = import.meta.glob<string>('../../images/{art,cosplay,event}/*.{jpg,jpeg,png,JPG}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-
-const imageDetails: Record<string, { title: string; credit?: string; instagram?: string }> = {
-  '(gojo)agentt_i.png': { title: 'Gojo Fan Art', credit: 'agentt_i', instagram: 'https://instagram.com/agentt_i' },
-  '(phainon) agentt_i.jpg': { title: 'Phainon Fan Art', credit: 'agentt_i', instagram: 'https://instagram.com/agentt_i' },
-  'aashprit _page-0001.jpg': { title: 'Community Artwork', credit: 'aashprit', instagram: 'https://instagram.com/aashprit' },
-  'aashprit _page-0004.jpg': { title: 'Community Artwork', credit: 'aashprit', instagram: 'https://instagram.com/aashprit' },
-  'mha @_yendigo.jpg': { title: 'My Hero Academia Fan Art', credit: '_yendigo', instagram: 'https://instagram.com/_yendigo' },
-  'ethane_radd.jpg': { title: 'Community Cosplay', credit: 'ethane_radd', instagram: 'https://instagram.com/ethane_radd' },
-  'ethane_radd (1).jpg': { title: 'Community Cosplay', credit: 'ethane_radd', instagram: 'https://instagram.com/ethane_radd' },
-  'stfumanishaa-5(2007024118388072).jpg': { title: 'Community Cosplay', credit: 'stfumanishaa', instagram: 'https://instagram.com/stfumanishaa' },
-  'COSPLAYERS .jpg': { title: 'OAC Cosplayers' },
-};
-
-const galleryItems: GalleryItem[] = Object.entries(images).map(([path, image]) => {
-  const filename = path.split('/').pop()!;
-  const category = path.includes('/art/') ? 'Art' : path.includes('/cosplay/') ? 'Cosplay' : 'Events';
-  const details = imageDetails[filename];
-  return {
-    image,
-    large: image,
-    category,
-    title: details?.title ?? (category === 'Events' ? 'OAC Community Event' : 'Community Cosplay'),
-    credit: details?.credit,
-    instagram: details?.instagram,
-  };
-});
-
-type FilterType = 'All' | 'Cosplay' | 'Art' | 'Events';
+const hasGamingItems = galleryItems.some((item) => item.category === 'Gaming');
+const filterCategories: FilterType[] = hasGamingItems
+  ? ['All', 'Cosplay', 'Art', 'Events', 'Gaming']
+  : ['All', 'Cosplay', 'Art', 'Events'];
 
 interface GalleryCardProps {
   item: GalleryItem;
@@ -200,7 +165,7 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
         {/* Filter & Mobile Carousel Controls */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
           <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-            {(['All', 'Cosplay', 'Art', 'Events'] as FilterType[]).map((type) => (
+            {filterCategories.map((type) => (
               <button
                 key={type}
                 onClick={() => handleFilterChange(type)}

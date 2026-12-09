@@ -1,5 +1,5 @@
 import { Instagram, Youtube, Mail, MapPin, Heart, ArrowUp } from 'lucide-react';
-import logo from '../../images/logo/Odisha Anime Community Trandsperent Logo.png';
+import logo from '../../images/brand/oac-logo-transparent.png';
 
 interface FooterProps {
   onJoinClick: () => void;

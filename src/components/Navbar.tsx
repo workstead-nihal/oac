@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import logo from '../../images/logo/Odisha Anime Community Trandsperent Logo.png';
+import logo from '../../images/brand/oac-logo-transparent.png';
 
 interface NavbarProps {
   onJoinClick: () => void;
