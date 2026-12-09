@@ -1,10 +1,63 @@
+import { useState, useEffect, useMemo } from 'react';
 import { Calendar, MapPin, Sparkles } from 'lucide-react';
 
 interface HeroProps {
   onJoinClick: () => void;
 }
 
+const COMMUNITY_TRANSLATIONS = [
+  { text: 'オディシャ・アニメ・コミュニティ', nativeName: '日本語' },
+  { text: 'ଓଡ଼ିଶା ଆନିମେ କମ୍ୟୁନିଟି', nativeName: 'ଓଡ଼ିଆ' },
+  { text: 'Odisha Anime Community', nativeName: 'English' },
+  { text: 'ओडिशा एनिमे कम्युनिटी', nativeName: 'हिन्दी' },
+  { text: '오디샤 애니메 커뮤니티', nativeName: '한국어' },
+];
+
+function getGraphemes(text: string): string[] {
+  const intlAny = Intl as unknown as {
+    Segmenter?: new (locale: string, options: { granularity: string }) => {
+      segment: (input: string) => Iterable<{ segment: string }>;
+    };
+  };
+
+  if (typeof intlAny.Segmenter === 'function') {
+    const segmenter = new intlAny.Segmenter('und', { granularity: 'grapheme' });
+    return Array.from(segmenter.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
 export default function Hero({ onJoinClick }: HeroProps) {
+  const [langIndex, setLangIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const currentTranslation = COMMUNITY_TRANSLATIONS[langIndex] ?? COMMUNITY_TRANSLATIONS[0];
+  const clusters = useMemo(() => getGraphemes(currentTranslation.text), [currentTranslation.text]);
+
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting) {
+      if (charIndex < clusters.length) {
+        timeout = setTimeout(() => setCharIndex((prev) => prev + 1), 85);
+      } else {
+        timeout = setTimeout(() => setIsDeleting(true), 2200);
+      }
+    } else if (charIndex > 0) {
+      timeout = setTimeout(() => setCharIndex((prev) => prev - 1), 40);
+    } else {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setLangIndex((prev) => (prev + 1) % COMMUNITY_TRANSLATIONS.length);
+      }, 250);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [charIndex, isDeleting, clusters.length]);
+
+  const typedText = useMemo(() => clusters.slice(0, charIndex).join(''), [clusters, charIndex]);
+
   const scrollToAbout = () => {
     document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -48,6 +101,17 @@ export default function Hero({ onJoinClick }: HeroProps) {
           <br />
           <span className="text-gradient-gold">COMMUNITY</span>
         </h1>
+
+        {/* Multi-Language Typing Subtitle */}
+        <div className="mt-4 min-h-[2rem] flex items-center justify-center gap-2.5 animate-fade-in">
+          <span className="px-2 py-0.5 rounded bg-[#10B981]/15 border border-[#10B981]/30 text-[10px] font-mono text-[#34D399] uppercase tracking-wider">
+            {currentTranslation.nativeName}
+          </span>
+          <p className="text-sm sm:text-base font-mono text-gray-300 tracking-wide">
+            <span>{typedText}</span>
+            <span className="inline-block w-0.5 h-4 ml-1 align-middle bg-[#F3B334] animate-pulse" aria-hidden="true" />
+          </p>
+        </div>
 
         {/* Tagline */}
         <p className="mt-6 text-lg sm:text-xl md:text-2xl text-gray-300 font-light max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '0.15s' }}>

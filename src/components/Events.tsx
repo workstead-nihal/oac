@@ -272,14 +272,31 @@ export default function Events({ onJoinClick }: EventProps) {
         </div>
 
         {/* Marquee strip */}
-        <div className="mt-14 overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] py-5">
-          <div className="flex animate-marquee whitespace-nowrap">
+        <div
+          className="mt-14 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] py-5"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          }}
+        >
+          <div className="flex animate-marquee hover:[animation-play-state:paused] whitespace-nowrap">
             {[...Array(2)].map((_, dup) => (
               <div key={dup} className="flex items-center gap-8 px-4">
-                {['Cosplay', 'Anime Screenings', 'Art Showcase', 'Gaming Nights', 'Music Jams', 'Manga Club', 'Creator Collabs', 'Conventions'].map((word) => (
-                  <span key={word} className="font-display text-2xl text-gray-700 flex items-center gap-8">
+                {[
+                  'Otaku Arena',
+                  'Coslabs',
+                  'Odisha Art Division',
+                  'DoomsDay Movie Meetup',
+                  'Christmas Party',
+                  'Anime Screenings',
+                  'Creator Collabs',
+                  'Bhubaneswar',
+                ].map((word, idx) => (
+                  <span key={word} className="font-display text-2xl text-gray-300/80 tracking-wide flex items-center gap-8">
                     {word}
-                    <span className="text-[#D91515]">/</span>
+                    <span className={idx % 3 === 0 ? 'text-[#34D399]' : idx % 3 === 1 ? 'text-[#F3B334]' : 'text-[#D91515]'}>
+                      /
+                    </span>
                   </span>
                 ))}
               </div>

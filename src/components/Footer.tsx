@@ -81,12 +81,22 @@ export default function Footer({ onJoinClick }: FooterProps) {
                       e.preventDefault();
                       scrollToSection(link.id);
                     }}
-                    className="text-sm text-gray-500 hover:text-[#F3B334] transition-colors"
+                    className="text-sm text-gray-400 hover:text-[#F3B334] transition-colors"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://joinoac.in/links/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-[#F3B334]/80 hover:text-[#F3B334] transition-colors"
+                >
+                  OAC Links Hub ↗
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -136,7 +146,7 @@ export default function Footer({ onJoinClick }: FooterProps) {
                 <MapPin size={16} className="text-[#D91515]" />
                 Bhubaneswar, Odisha
               </div>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2">
                 <a
                   href="https://www.instagram.com/odisha.anime.community/"
                   target="_blank"
@@ -192,16 +202,18 @@ export default function Footer({ onJoinClick }: FooterProps) {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-600 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center">
-            <span className="inline-flex items-center gap-1.5">
-              Made with <Heart size={12} className="text-[#D91515] fill-current flex-shrink-0" /> by the OAC community
-            </span>
-            <span>· © 2020–2026 Odisha Anime Community</span>
-          </p>
+        <div className="mt-12 pt-6 pb-10 sm:pb-0 sm:pr-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-gray-400 flex flex-col sm:items-start items-center gap-1 text-center sm:text-left">
+            <p className="inline-flex flex-wrap items-center justify-center gap-1.5">
+              <span>Made with</span>
+              <Heart size={12} className="text-[#D91515] fill-current flex-shrink-0" aria-label="love" />
+              <span>and ☕ by Odisha Anime Community and Crystal Studio Labs</span>
+            </p>
+            <p className="text-gray-500">© 2020–2026 Odisha Anime Community. All rights reserved.</p>
+          </div>
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-xs text-gray-500 hover:text-[#F3B334] transition-colors"
+            className="flex items-center gap-2 text-xs text-gray-400 hover:text-[#F3B334] transition-colors flex-shrink-0"
           >
             Back to top
             <ArrowUp size={14} />
