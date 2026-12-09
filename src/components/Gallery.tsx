@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { X, ZoomIn } from 'lucide-react';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface GalleryItem {
   image: string;
@@ -41,14 +41,54 @@ const galleryItems: GalleryItem[] = Object.entries(images).map(([path, image]) =
 });
 
 type FilterType = 'All' | 'Cosplay' | 'Art' | 'Events';
-// Displays member creativity; onJoinClick opens the community application menu.
+
+/**
+ * Displays member creativity in a swipeable horizontal carousel with category filters and prev/next lightbox.
+ */
 export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
   const [filter, setFilter] = useState<FilterType>('All');
-  const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
 
   const filtered = filter === 'All'
     ? galleryItems
     : galleryItems.filter((item) => item.category === filter);
+
+  const activeLightbox = lightboxIndex !== null ? filtered[lightboxIndex] ?? null : null;
+
+  const handleFilterChange = (type: FilterType) => {
+    setFilter(type);
+    setLightboxIndex(null);
+    carouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+  };
+
+  const scrollCarousel = (direction: 'left' | 'right') => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const distance = Math.max(el.clientWidth * 0.75, 280);
+    el.scrollBy({ left: direction === 'left' ? -distance : distance, behavior: 'smooth' });
+  };
+
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      setLightboxIndex((prev) => {
+        if (prev === null || filtered.length === 0) return null;
+        return (prev + delta + filtered.length) % filtered.length;
+      });
+    },
+    [filtered.length]
+  );
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, stepLightbox]);
 
   return (
     <section
@@ -58,7 +98,7 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
       {/* Background accent */}
       <div className="absolute top-1/3 right-0 w-80 h-80 bg-[#F3B334]/5 rounded-full blur-[120px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section heading */}
         <div className="text-center mb-12">
           <p className="text-[#F3B334] text-sm tracking-[0.3em] uppercase font-medium mb-4">
@@ -73,40 +113,70 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
           </p>
         </div>
 
-        {/* Filter buttons */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-          {(['All', 'Cosplay', 'Art', 'Events'] as FilterType[]).map((type) => (
-            <button
-              key={type}
-              onClick={() => setFilter(type)}
-              className={`px-4 sm:px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                filter === type
-                  ? 'bg-[#D91515] text-white glow-red'
-                  : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
-              }`}
-            >
-              {type}
-            </button>
-          ))}
+        {/* Filter & Carousel Controls */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+            {(['All', 'Cosplay', 'Art', 'Events'] as FilterType[]).map((type) => (
+              <button
+                key={type}
+                onClick={() => handleFilterChange(type)}
+                className={`px-4 sm:px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                  filter === type
+                    ? 'bg-[#D91515] text-white glow-red'
+                    : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
+                }`}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono text-gray-500">
+              {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollCarousel('left')}
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"
+                aria-label="Previous gallery items"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarousel('right')}
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"
+                aria-label="Next gallery items"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Masonry grid */}
-        <div className="columns-2 md:columns-3 lg:columns-4 gap-4 sm:gap-5">
-          {filtered.map((item) => (
+        {/* Horizontal Snap Carousel */}
+        <div
+          ref={carouselRef}
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {filtered.map((item, idx) => (
             <button
               key={item.image}
-              onClick={() => setLightbox(item)}
-              className="group relative w-full mb-4 sm:mb-5 break-inside-avoid rounded-2xl overflow-hidden bg-white/5 border border-white/5 hover:border-[#F3B334]/40 transition-all duration-300 block"
+              type="button"
+              onClick={() => setLightboxIndex(idx)}
+              className="group relative w-[76vw] sm:w-[280px] md:w-[300px] aspect-[4/5] flex-shrink-0 snap-start rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-[#F3B334]/50 transition-all duration-300 text-left"
             >
               <img
                 src={item.image}
                 alt={item.title}
                 loading="lazy"
-                className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <div className="flex items-start justify-between gap-2">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/95 via-[#0C0C0C]/20 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-white font-semibold text-sm">{item.title}</p>
                     <p className="text-[#F3B334] text-xs mt-0.5">
@@ -118,8 +188,8 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
                   </div>
                 </div>
               </div>
-              {/* Category badge (always visible) */}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0C0C0C]/70 backdrop-blur-sm border border-white/10">
+              {/* Category badge */}
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0C0C0C]/75 backdrop-blur-sm border border-white/10">
                 <span className="text-[10px] font-medium text-[#F3B334] uppercase tracking-wider">
                   {item.category}
                 </span>
@@ -129,7 +199,7 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
         </div>
 
         {/* CTA for artists */}
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <p className="text-gray-500 text-sm">
             Want your work featured here?{' '}
             <button onClick={onJoinClick} className="min-h-[44px] text-[#F3B334] font-medium hover:underline">
@@ -139,32 +209,62 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
         </div>
       </div>
 
-      {/* Lightbox */}
-      {lightbox && (
+      {/* Lightbox with Prev/Next */}
+      {activeLightbox && lightboxIndex !== null && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm animate-fade-in p-4"
-          onClick={() => setLightbox(null)}
+          onClick={() => setLightboxIndex(null)}
         >
           <button
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#D91515] transition-colors"
-            onClick={() => setLightbox(null)}
+            type="button"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#D91515] transition-colors z-10"
+            onClick={() => setLightboxIndex(null)}
             aria-label="Close lightbox"
           >
             <X size={24} />
           </button>
+
+          {filtered.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-colors z-10"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(-1);
+                }}
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <button
+                type="button"
+                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#F3B334] hover:text-[#0C0C0C] transition-colors z-10"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(1);
+                }}
+                aria-label="Next image"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </>
+          )}
+
           <div
             className="max-w-4xl w-full animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={lightbox.large}
-              alt={lightbox.title}
+              src={activeLightbox.large}
+              alt={activeLightbox.title}
               className="w-full max-h-[80vh] object-contain rounded-2xl"
             />
             <div className="mt-4 text-center">
-              <p className="text-white font-semibold text-lg">{lightbox.title}</p>
+              <p className="text-white font-semibold text-lg">{activeLightbox.title}</p>
               <p className="text-[#F3B334] text-sm mt-1">
-                {lightbox.category}{lightbox.credit && <> · by {lightbox.credit}</>}
+                {activeLightbox.category}{activeLightbox.credit && <> · by {activeLightbox.credit}</>}
+                <span className="text-gray-400"> · {lightboxIndex + 1} / {filtered.length}</span>
               </p>
             </div>
           </div>
