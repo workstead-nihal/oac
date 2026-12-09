@@ -17,11 +17,11 @@ const images = import.meta.glob<string>('../../images/{art,cosplay,event}/*.{jpg
 });
 
 const imageDetails: Record<string, { title: string; credit?: string; instagram?: string }> = {
-  '(gojo)agentt_i.png': { title: 'Gojo Fan Art', credit: 'agentt_i' },
-  '(phainon) agentt_i.jpg': { title: 'Phainon Fan Art', credit: 'agentt_i' },
-  'aashprit _page-0001.jpg': { title: 'Community Artwork', credit: 'aashprit' },
-  'aashprit _page-0004.jpg': { title: 'Community Artwork', credit: 'aashprit' },
-  'mha @_yendigo.jpg': { title: 'My Hero Academia Fan Art', credit: '_yendigo' },
+  '(gojo)agentt_i.png': { title: 'Gojo Fan Art', credit: 'agentt_i', instagram: 'https://instagram.com/agentt_i' },
+  '(phainon) agentt_i.jpg': { title: 'Phainon Fan Art', credit: 'agentt_i', instagram: 'https://instagram.com/agentt_i' },
+  'aashprit _page-0001.jpg': { title: 'Community Artwork', credit: 'aashprit', instagram: 'https://instagram.com/aashprit' },
+  'aashprit _page-0004.jpg': { title: 'Community Artwork', credit: 'aashprit', instagram: 'https://instagram.com/aashprit' },
+  'mha @_yendigo.jpg': { title: 'My Hero Academia Fan Art', credit: '_yendigo', instagram: 'https://instagram.com/_yendigo' },
   'ethane_radd.jpg': { title: 'Community Cosplay', credit: 'ethane_radd', instagram: 'https://instagram.com/ethane_radd' },
   'ethane_radd (1).jpg': { title: 'Community Cosplay', credit: 'ethane_radd', instagram: 'https://instagram.com/ethane_radd' },
   'stfumanishaa-5(2007024118388072).jpg': { title: 'Community Cosplay', credit: 'stfumanishaa', instagram: 'https://instagram.com/stfumanishaa' },
