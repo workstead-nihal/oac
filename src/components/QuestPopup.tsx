@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Scroll, X, CheckCircle, Sparkles, ExternalLink } from 'lucide-react';
+import { Scroll, X, CheckCircle, Sparkles, ExternalLink, RefreshCw } from 'lucide-react';
 
 const questDatabase = [
   // Original 5
@@ -8,7 +8,7 @@ const questDatabase = [
   { question: "In Attack on Titan, who is the commander of the Survey Corps?", options: ["Levi Ackerman", "Erwin Smith", "Hange Zoë", "Dot Pixis"], answer: "Erwin Smith" },
   { question: "Which breathing style does Zenitsu Agatsuma use?", options: ["Water Breathing", "Thunder Breathing", "Beast Breathing", "Flame Breathing"], answer: "Thunder Breathing" },
   { question: "What is the name of Goku's signature attack?", options: ["Rasengan", "Getsuga Tensho", "Kamehameha", "Spirit Bomb"], answer: "Kamehameha" },
-  
+
   // Naruto (6-15)
   { question: "Who was the First Hokage of the Hidden Leaf Village?", options: ["Tobirama Senju", "Hiruzen Sarutobi", "Minato Namikaze", "Hashirama Senju"], answer: "Hashirama Senju" },
   { question: "What is Kakashi Hatake's nickname?", options: ["The White Fang", "The Copy Ninja", "The Yellow Flash", "The Red Fiend"], answer: "The Copy Ninja" },
@@ -127,13 +127,37 @@ const questDatabase = [
   { question: "In Steins;Gate, what household appliance is used as a time machine?", options: ["A refrigerator", "A microwave", "A television", "A washing machine"], answer: "A microwave" },
   { question: "What sport is featured in the anime Haikyuu!!?", options: ["Basketball", "Swimming", "Volleyball", "Tennis"], answer: "Volleyball" },
   { question: "Who is the main protagonist of Cowboy Bebop?", options: ["Jet Black", "Vash the Stampede", "Spike Spiegel", "Faye Valentine"], answer: "Spike Spiegel" },
-  { question: "In One Punch Man, what is Saitama's hero rank at the beginning of the series?", options: ["S-Class", "A-Class", "B-Class", "C-Class"], answer: "C-Class" }
+  { question: "In One Punch Man, what is Saitama's hero rank at the beginning of the series?", options: ["S-Class", "A-Class", "B-Class", "C-Class"], answer: "C-Class" },
+
+  // Modern Hits, Studio Ghibli & Gaming (106-125)
+  { question: "In Chainsaw Man, what is the name of Denji's chainsaw devil companion?", options: ["Kon", "Pochita", "Meowy", "Bucky"], answer: "Pochita" },
+  { question: "In Spy x Family, what is Anya Forger's favorite snack?", options: ["Takoyaki", "Peanuts", "Mochi", "Ramen"], answer: "Peanuts" },
+  { question: "In Solo Leveling, what is Sung Jinwoo's famous shadow command?", options: ["Awaken", "Arise", "Summon", "Rise"], answer: "Arise" },
+  { question: "In Frieren: Beyond Journey's End, what was Frieren's role in the Hero's Party?", options: ["Warrior", "Priest", "Mage", "Rogue"], answer: "Mage" },
+  { question: "In Dandadan, what is the name of Okarun's occult-loving classmate?", options: ["Momo Ayase", "Aira Shiratori", "Seiko Ayase", "Vamola"], answer: "Momo Ayase" },
+  { question: "Which Studio Ghibli film features the spirit No-Face?", options: ["My Neighbor Totoro", "Howl's Moving Castle", "Spirited Away", "Princess Mononoke"], answer: "Spirited Away" },
+  { question: "In Vinland Saga, who is Thorfinn's father?", options: ["Askeladd", "Thors", "Thorkell", "Canute"], answer: "Thors" },
+  { question: "In Blue Lock, who is the eccentric director behind the striker project?", options: ["Anri Teieri", "Jinpachi Ego", "Noel Noa", "Julian Loki"], answer: "Jinpachi Ego" },
+  { question: "In Mob Psycho 100, what is Mob's real name?", options: ["Ritsu Kageyama", "Shigeo Kageyama", "Reigen Arataka", "Teruki Hanazawa"], answer: "Shigeo Kageyama" },
+  { question: "In Neon Genesis Evangelion, what organization pilots the Eva units?", options: ["SEELE", "NERV", "WILLE", "GEHIRN"], answer: "NERV" },
+  { question: "In Code Geass, what is Lelouch's masked alter ego called?", options: ["Suzaku", "Zero", "Kallen", "V.V."], answer: "Zero" },
+  { question: "In Kaguya-sama: Love Is War, what school do Miyuki and Kaguya attend?", options: ["Sakuragaoka High", "Shuchiin Academy", "Kunugigaoka", "Totsuki Academy"], answer: "Shuchiin Academy" },
+  { question: "In Cyberpunk: Edgerunners, who is the main protagonist?", options: ["Maine", "David Martinez", "Lucy", "Rebecca"], answer: "David Martinez" },
+  { question: "In Tekken, who is the iconic founder of the Mishima Zaibatsu?", options: ["Kazuya Mishima", "Jin Kazama", "Heihachi Mishima", "Lars Alexandersson"], answer: "Heihachi Mishima" },
+  { question: "In Genshin Impact, which nation is inspired by Japan?", options: ["Mondstadt", "Liyue", "Inazuma", "Fontaine"], answer: "Inazuma" },
+  { question: "In Persona 5, what is the name of the Phantom Thieves' cat-like companion?", options: ["Teddie", "Koromaru", "Morgana", "Aigis"], answer: "Morgana" },
+  { question: "In Your Name (Kimi no Na wa), what causes Mitsuha and Taki's first connection?", options: ["A falling star", "Body swapping", "A magic mirror", "A train ticket"], answer: "Body swapping" },
+  { question: "In Bocchi the Rock!, what instrument does Hitori Gotoh play?", options: ["Bass", "Drums", "Lead Guitar", "Keyboard"], answer: "Lead Guitar" },
+  { question: "In Oshi no Ko, what is the name of the idol group Ai Hoshino belonged to?", options: ["B-Komachi", "Aqours", "Kessoku Band", "Walküre"], answer: "B-Komachi" },
+  { question: "Which anime studio animated Jujutsu Kaisen and Chainsaw Man?", options: ["Ufotable", "MAPPA", "Bones", "Kyoto Animation"], answer: "MAPPA" }
 ];
+
+const optionLabels = ['A', 'B', 'C', 'D'];
 
 export default function QuestPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [questState, setQuestState] = useState<'question' | 'wrong' | 'cleared'>('question');
-  
+  const [questionOffset, setQuestionOffset] = useState(0);
   const [showNotification, setShowNotification] = useState(true);
   const [isCompletedToday, setIsCompletedToday] = useState(false);
 
@@ -162,16 +186,16 @@ export default function QuestPopup() {
     }
   }, [todayStr]);
 
-  const todayTrivia = useMemo(() => {
+  const activeTrivia = useMemo(() => {
     const startDate = new Date('2024-01-01T00:00:00Z').getTime();
     const today = new Date().getTime();
     const daysPassed = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
-    const questionIndex = daysPassed % questDatabase.length;
+    const questionIndex = (daysPassed + questionOffset) % questDatabase.length;
     return questDatabase[questionIndex];
-  }, []);
+  }, [questionOffset]);
 
   const handleAnswer = (selected: string) => {
-    if (selected === todayTrivia.answer) {
+    if (selected === activeTrivia.answer) {
       setQuestState('cleared');
       setIsCompletedToday(true);
 
@@ -186,69 +210,105 @@ export default function QuestPopup() {
     }
   };
 
+  const handlePlayAnother = () => {
+    setQuestionOffset((prev) => prev + 1);
+    setQuestState('question');
+  };
+
   return (
     <>
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2">
         {showNotification && !isOpen && (
           <button
             type="button"
-            className={`animate-fade-in text-[#0C0C0C] text-xs font-bold px-3 py-2 rounded-t-xl rounded-bl-xl shadow-[0_0_10px_rgba(243,179,52,0.5)] flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${isCompletedToday ? 'bg-[#25D366]' : 'bg-[#F3B334]'}`} 
+            className={`animate-fade-in text-[#0C0C0C] text-xs font-bold px-3.5 py-2 rounded-t-xl rounded-bl-xl shadow-[0_0_14px_rgba(243,179,52,0.45)] flex items-center gap-1.5 cursor-pointer transition-all duration-300 ${
+              isCompletedToday ? 'bg-[#34D399]' : 'bg-[#F3B334]'
+            }`}
             onClick={() => setIsOpen(true)}
           >
             {isCompletedToday ? <CheckCircle size={14} /> : <Sparkles size={14} />}
-            <span>{isCompletedToday ? "Quest done for today" : "New Quest!"}</span>
+            <span>{isCompletedToday ? 'Quest cleared today' : 'Daily Quest!'}</span>
           </button>
         )}
-        
+
         <button
           aria-label="Open daily anime quest"
           onClick={() => {
             setIsOpen(true);
             setShowNotification(false);
           }}
-          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#0C0C0C]/80 backdrop-blur-md border-2 flex items-center justify-center transition-all duration-300 group hover:scale-110 shadow-lg ${isCompletedToday ? 'border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-[#0C0C0C]' : 'border-[#F3B334] text-[#F3B334] hover:bg-[#F3B334] hover:text-[#0C0C0C] shadow-[0_0_15px_rgba(243,179,52,0.3)]'}`}
+          className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#0B0D0C]/90 backdrop-blur-md border-2 flex items-center justify-center transition-all duration-300 group hover:scale-110 shadow-lg ${
+            isCompletedToday
+              ? 'border-[#10B981] text-[#34D399] hover:bg-[#10B981] hover:text-[#0C0C0C]'
+              : 'border-[#F3B334] text-[#F3B334] hover:bg-[#F3B334] hover:text-[#0C0C0C] shadow-[0_0_18px_rgba(243,179,52,0.35)]'
+          }`}
         >
-          {isCompletedToday ? <CheckCircle size={24} /> : <Scroll size={24} className="group-hover:animate-pulse" />}
+          {!isCompletedToday && (
+            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#D91515] border-2 border-[#0B0D0C] animate-pulse" aria-hidden="true" />
+          )}
+          {isCompletedToday ? <CheckCircle size={22} /> : <Scroll size={22} className="group-hover:animate-pulse" />}
         </button>
       </div>
 
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          
-          <div className="relative w-full max-w-[90vw] sm:max-w-md bg-[#0C0C0C]/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-slide-up">
-            
-            <div className={`h-1.5 w-full ${questState === 'cleared' ? 'bg-[#F3B334]' : 'bg-[#D91515]'} transition-colors duration-500`} />
-            
-            <button 
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/80 backdrop-blur-md animate-fade-in"
+          onClick={() => {
+            setIsOpen(false);
+            setShowNotification(true);
+          }}
+        >
+          <div
+            className="relative w-full max-w-[92vw] sm:max-w-md bg-[#0B0D0C]/95 backdrop-blur-2xl border border-white/15 rounded-3xl shadow-[0_0_50px_rgba(16,185,129,0.14)] overflow-hidden animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Subtle ambient Doomsday glow */}
+            <div className="absolute -top-20 -right-20 w-44 h-44 bg-[#10B981]/10 rounded-full blur-[70px] pointer-events-none" />
+            <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#D91515]/10 rounded-full blur-[70px] pointer-events-none" />
+
+            {/* Top accent bar */}
+            <div
+              className={`h-1.5 w-full transition-colors duration-500 ${
+                questState === 'cleared'
+                  ? 'bg-gradient-to-r from-[#10B981] via-[#F3B334] to-[#10B981]'
+                  : 'bg-gradient-to-r from-[#10B981] via-[#F3B334] to-[#D91515]'
+              }`}
+            />
+
+            <button
               aria-label="Close daily anime quest"
               onClick={() => {
                 setIsOpen(false);
                 setShowNotification(true);
               }}
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-400 hover:text-white transition-colors p-2"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-[#D91515] hover:border-[#D91515] flex items-center justify-center text-gray-400 hover:text-white transition-colors z-10"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
-            <div className="p-5 sm:p-8">
-              
+            <div className="relative z-10 p-6 sm:p-8">
               {questState === 'question' && (
-                <div className="animate-fade-in mt-2">
-                  <div className="flex items-center gap-2 text-[#D91515] font-bold tracking-widest uppercase text-xs sm:text-sm mb-4">
-                    <Scroll size={16} />
-                    <span>Daily Quest</span>
+                <div className="animate-fade-in mt-1">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D91515]/15 border border-[#D91515]/30 text-[#ff6b6b] font-semibold tracking-widest uppercase text-[11px] mb-4">
+                    <Scroll size={13} />
+                    <span>{questionOffset === 0 ? 'Daily Quest' : 'Bonus Quest'}</span>
                   </div>
-                  <h3 className="text-lg sm:text-2xl font-semibold text-white mb-6 leading-snug">
-                    {todayTrivia.question}
+
+                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-6 leading-snug">
+                    {activeTrivia.question}
                   </h3>
-                  <div className="flex flex-col gap-2 sm:gap-3">
-                    {todayTrivia.options.map((opt) => (
+
+                  <div className="flex flex-col gap-2.5">
+                    {activeTrivia.options.map((opt, idx) => (
                       <button
                         key={opt}
                         onClick={() => handleAnswer(opt)}
-                        className="w-full text-left px-4 py-3 sm:px-5 sm:py-3 rounded-xl border border-white/10 bg-white/5 text-sm sm:text-base text-gray-300 hover:bg-[#D91515]/20 hover:border-[#D91515]/50 hover:text-white transition-all duration-200 active:scale-[0.98]"
+                        className="group w-full flex items-center gap-3 text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] text-sm sm:text-base text-gray-200 hover:bg-[#10B981]/10 hover:border-[#10B981]/45 hover:text-white transition-all duration-200 active:scale-[0.98]"
                       >
-                        {opt}
+                        <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 group-hover:bg-[#F3B334] group-hover:text-[#0C0C0C] group-hover:border-[#F3B334] flex items-center justify-center text-xs font-mono font-bold text-gray-400 flex-shrink-0 transition-colors">
+                          {optionLabels[idx]}
+                        </span>
+                        <span>{opt}</span>
                       </button>
                     ))}
                   </div>
@@ -256,40 +316,56 @@ export default function QuestPopup() {
               )}
 
               {questState === 'wrong' && (
-                <div className="py-16 flex flex-col items-center justify-center text-center animate-shake">
-                  <span className="text-5xl mb-4">👻</span>
-                  <h3 className="text-xl font-bold text-[#D91515]">Wrong Answer, Senpai!</h3>
+                <div className="py-14 flex flex-col items-center justify-center text-center animate-shake">
+                  <div className="w-16 h-16 rounded-2xl bg-[#D91515]/15 border border-[#D91515]/30 flex items-center justify-center text-3xl mb-4">
+                    👻
+                  </div>
+                  <h3 className="text-xl font-bold text-[#ff6b6b]">Wrong Answer, Senpai!</h3>
                   <p className="text-gray-400 mt-2 text-sm">Try again...</p>
                 </div>
               )}
 
               {questState === 'cleared' && (
-                <div className="py-6 sm:py-8 text-center animate-fade-in">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F3B334]/20 text-[#F3B334] mb-4 shadow-[0_0_20px_rgba(243,179,52,0.4)]">
+                <div className="py-4 sm:py-6 text-center animate-fade-in">
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/30 text-[#34D399] mb-4 shadow-[0_0_25px_rgba(16,185,129,0.25)]">
                     <CheckCircle size={32} />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-display text-white mb-2">
-                    {isCompletedToday ? "ALREADY CLEARED!" : "QUEST CLEARED!"}
+                  <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#F3B334] mb-1">
+                    {questionOffset === 0 ? 'Daily Challenge Complete' : 'Bonus Challenge Complete'}
+                  </p>
+                  <h3 className="text-2xl sm:text-3xl font-display text-white mb-2 tracking-wide">
+                    {isCompletedToday && questionOffset === 0 ? 'ALREADY CLEARED!' : 'QUEST CLEARED!'}
                   </h3>
-                  <p className="text-sm text-[#F3B334] mb-2 tracking-wider">Secret Code: <span className="font-bold text-white bg-white/10 px-2 py-1 rounded">SPOOKY5</span></p>
-                  <p className="text-xs sm:text-sm text-gray-400 mb-8">Use this code for a 5% discount on our Halloween event!</p>
-                  
-                  <a 
-                    href="https://joinoac.in/links/" 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-3 w-full px-5 py-4 rounded-xl bg-gradient-to-r from-[#D91515] to-[#F3B334] text-white font-bold text-base sm:text-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_0_20px_rgba(217,21,21,0.4)] group"
-                  >
-                    <ExternalLink size={20} className="group-hover:rotate-12 transition-transform" />
-                    <span>Access Community Links</span>
-                  </a>
+                  <p className="text-xs sm:text-sm text-gray-400 mb-6 max-w-xs mx-auto leading-relaxed">
+                    Nice job, Senpai! Jump into our community links or try another trivia question.
+                  </p>
+
+                  <div className="space-y-3">
+                    <a
+                      href="https://joinoac.in/links/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2.5 w-full px-5 py-3.5 rounded-xl bg-[#D91515] hover:bg-[#F3B334] text-white hover:text-[#0C0C0C] font-semibold text-sm sm:text-base transition-all duration-300 glow-red group"
+                    >
+                      <ExternalLink size={18} className="group-hover:rotate-12 transition-transform" />
+                      <span>Access Community Links</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handlePlayAnother}
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-colors"
+                    >
+                      <RefreshCw size={14} />
+                      <span>Try Another Question</span>
+                    </button>
+                  </div>
                 </div>
               )}
-
             </div>
           </div>
         </div>
       )}
     </>
   );
-} 
+}
