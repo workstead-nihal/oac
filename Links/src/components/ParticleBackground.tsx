@@ -1,22 +1,24 @@
 import { useEffect, useRef } from 'react';
 
-interface Particle {
+interface Snowflake {
   x: number;
   y: number;
   size: number;
   speedX: number;
   speedY: number;
   opacity: number;
-  baseOpacity: number;
   color: string;
   rotation: number;
   rotationSpeed: number;
   swaySpeed: number;
-  swayDistance: number;
+  swayAmp: number;
   swayOffset: number;
-  type: 'petal' | 'spark' | 'ring';
+  kind: 'orb' | 'crystal' | 'frost';
 }
 
+/**
+ * Full-viewport snow & Doomsday frost VFX overlay with layered depth, 6-point crystals, and cursor breeze.
+ */
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -26,11 +28,13 @@ export default function ParticleBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     let animationFrameId: number;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Mouse tracking for subtle interactive breeze effect
     let mouseX = -1000;
     let mouseY = -1000;
 
@@ -56,102 +60,113 @@ export default function ParticleBackground() {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('touchmove', handleTouchMove);
 
-    const particles: Particle[] = [];
-    const particleCount = Math.min(Math.floor(width / 28), 50);
+    const flakes: Snowflake[] = [];
+    const flakeCount = Math.min(Math.max(Math.floor(width / 20), 36), 75);
 
     const colors = [
       'rgba(255, 255, 255, ',  // Crisp Snow White
+      'rgba(255, 255, 255, ',  // Weighted extra white snow
       'rgba(226, 232, 240, ',  // Frost Silver
+      'rgba(219, 234, 254, ',  // Ice Blue-White
       'rgba(167, 243, 208, ',  // Doomsday Emerald Frost
-      'rgba(250, 204, 21, ',   // New Year Gold Sparkle
-      'rgba(239, 68, 68, ',    // Christmas Holly Crimson
     ];
 
-    for (let i = 0; i < particleCount; i++) {
-      const typeRand = Math.random();
-      const type: 'petal' | 'spark' | 'ring' =
-        typeRand > 0.35 ? 'spark' : typeRand > 0.15 ? 'petal' : 'ring';
-      const baseOpacity = Math.random() * 0.5 + 0.25;
+    for (let i = 0; i < flakeCount; i++) {
+      const rand = Math.random();
+      const kind: Snowflake['kind'] = rand > 0.72 ? 'crystal' : rand > 0.2 ? 'orb' : 'frost';
+      const depth = Math.random(); // 0 = far, 1 = near
+      const size = kind === 'crystal' ? 2.8 + depth * 2.6 : 1.2 + depth * 2.8;
 
-      particles.push({
+      flakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 3.5 + 1.5,
-        speedX: (Math.random() - 0.5) * 0.4,
-        speedY: Math.random() * 1.1 + 0.45,
-        opacity: baseOpacity,
-        baseOpacity,
+        size,
+        speedX: (Math.random() - 0.5) * 0.25,
+        speedY: 0.45 + depth * 1.15,
+        opacity: 0.25 + depth * 0.55,
         color: colors[Math.floor(Math.random() * colors.length)],
         rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 1.2,
-        swaySpeed: Math.random() * 0.02 + 0.008,
-        swayDistance: Math.random() * 20 + 8,
+        rotationSpeed: (Math.random() - 0.5) * 0.6,
+        swaySpeed: 0.008 + Math.random() * 0.015,
+        swayAmp: 0.25 + Math.random() * 0.55,
         swayOffset: Math.random() * 100,
-        type,
+        kind,
       });
     }
 
     let tick = 0;
 
+    const drawCrystal = (r: number, color: string, opacity: number) => {
+      ctx.strokeStyle = `${color}${opacity})`;
+      ctx.lineWidth = 0.9;
+      ctx.lineCap = 'round';
+
+      for (let arm = 0; arm < 6; arm++) {
+        ctx.save();
+        ctx.rotate((arm * Math.PI) / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -r);
+        // Tiny crystalline side-branches
+        ctx.moveTo(0, -r * 0.55);
+        ctx.lineTo(-r * 0.28, -r * 0.78);
+        ctx.moveTo(0, -r * 0.55);
+        ctx.lineTo(r * 0.28, -r * 0.78);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
       tick += 1;
 
-      particles.forEach((p) => {
-        // Natural swaying motion
-        const sway = Math.sin(tick * p.swaySpeed + p.swayOffset) * 0.6;
-        p.x += p.speedX + sway;
-        p.y += p.speedY;
-        p.rotation += p.rotationSpeed;
+      flakes.forEach((f) => {
+        const sway = Math.sin(tick * f.swaySpeed + f.swayOffset) * f.swayAmp;
+        f.x += f.speedX + sway;
+        f.y += f.speedY;
+        f.rotation += f.rotationSpeed;
 
-        // Interactive cursor repulsion breeze
-        const dx = p.x - mouseX;
-        const dy = p.y - mouseY;
+        // Interactive cursor breeze
+        const dx = f.x - mouseX;
+        const dy = f.y - mouseY;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 100 && dist > 0) {
-          const force = (100 - dist) / 100;
-          p.x += (dx / dist) * force * 2;
-          p.y += (dy / dist) * force * 2;
+        if (dist < 110 && dist > 0) {
+          const force = (110 - dist) / 110;
+          f.x += (dx / dist) * force * 1.8;
+          f.y += (dy / dist) * force * 1.2;
         }
 
-        // Screen boundary wrapping
-        if (p.speedY > 0 && p.y > height + 20) {
-          p.y = -20;
-          p.x = Math.random() * width;
-        } else if (p.speedY < 0 && p.y < -20) {
-          p.y = height + 20;
-          p.x = Math.random() * width;
+        // Wrap around viewport
+        if (f.y > height + 16) {
+          f.y = -16;
+          f.x = Math.random() * width;
         }
-        if (p.x < -30) p.x = width + 30;
-        if (p.x > width + 30) p.x = -30;
+        if (f.x < -20) f.x = width + 20;
+        if (f.x > width + 20) f.x = -20;
 
         ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.translate(f.x, f.y);
 
-        if (p.type === 'petal') {
-          // Curving Anime Sakura Petal
+        if (f.kind === 'crystal') {
+          ctx.rotate((f.rotation * Math.PI) / 180);
+          drawCrystal(f.size, f.color, f.opacity);
+        } else if (f.kind === 'orb') {
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, f.size);
+          grad.addColorStop(0, `${f.color}${f.opacity})`);
+          grad.addColorStop(0.55, `${f.color}${f.opacity * 0.5})`);
+          grad.addColorStop(1, `${f.color}0)`);
+          ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(p.size * 0.8, -p.size * 0.8, p.size * 1.6, p.size * 0.8, 0, p.size * 1.8);
-          ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.8, 0, 0, 0, 0);
-          ctx.fillStyle = `${p.color}${p.opacity})`;
-          ctx.fill();
-        } else if (p.type === 'spark') {
-          // Floating glowing ember
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size / 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = `${p.color}${p.opacity * 1.4})`;
-          ctx.shadowColor = p.color.includes('217') ? '#D91515' : '#F3B334';
-          ctx.shadowBlur = 10;
+          ctx.arc(0, 0, f.size, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // Subtle anime magic ring
+          ctx.fillStyle = `${f.color}${f.opacity})`;
+          ctx.shadowColor = f.color.includes('167') ? '#34D399' : '#FFFFFF';
+          ctx.shadowBlur = 6;
           ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.7, 0, Math.PI * 2);
-          ctx.strokeStyle = `${p.color}${p.opacity * 0.7})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          ctx.arc(0, 0, f.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         ctx.restore();
@@ -173,7 +188,7 @@ export default function ParticleBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-80 transition-opacity duration-700"
+      className="fixed inset-0 pointer-events-none z-30 opacity-90 transition-opacity duration-700"
       aria-hidden="true"
     />
   );

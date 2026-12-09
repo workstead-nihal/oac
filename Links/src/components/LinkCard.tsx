@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SnowDrift from './SnowDrift';
 import { ArrowUpRight, Ticket, Sparkles, Mic, Store, Users, MessageCircle, MessageSquare, Globe, ExternalLink, Loader2, Instagram, Youtube, Gamepad2, Trophy, Swords, Flame } from 'lucide-react';
 import { LinkItem } from '../types';
 import { getAssetUrl } from '../utils/assets';
@@ -106,6 +107,7 @@ export default function LinkCard({ link, index }: LinkCardProps) {
         }`}
       >
         {/* Animated Gradient Border with Pulsing Dooms Day Glow (ORIGINAL: from-[#D91515] via-[#F3B334] to-[#D91515]) */}
+        <SnowDrift variant={index % 2 === 0 ? 'left' : 'right'} />
         <div
           className={`absolute -inset-0.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#059669] via-[#34D399] to-[#059669] transition duration-500 ${
             isExpanding
