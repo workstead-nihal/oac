@@ -68,7 +68,7 @@ export default function App() {
       <div className="relative min-h-screen min-h-[100dvh] bg-[#0C0C0C] text-[#F5F5F5] overflow-x-hidden selection:bg-[#D91515]/40 selection:text-[#F3B334] flex flex-col">
         <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
           <img
-            src={getAssetUrl('/images/akihabara-bg.jpg')}
+            src={getAssetUrl('/images/events/akihabara-bg.jpg')}
             alt="Akihabara neon street scene"
             className="w-full h-full object-cover opacity-25 scale-105"
             loading="eager"
@@ -193,7 +193,7 @@ export default function App() {
       {/* Background Image & Effects - Matched with Main Website Hero */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <img
-          src={getAssetUrl('/images/akihabara-bg.jpg')}
+          src={getAssetUrl('/images/events/akihabara-bg.jpg')}
           alt="Akihabara neon street scene"
           className="w-full h-full object-cover opacity-25 scale-105"
           loading="eager"
@@ -225,7 +225,7 @@ export default function App() {
           title="Visit Official Website (joinoac.in)"
         >
           <img
-            src={getAssetUrl('/images/oac-logo-transparent.png')}
+            src={getAssetUrl('/images/brand/oac-logo-transparent.png')}
             alt="OAC"
             className="w-10 xs:w-12 h-6 xs:h-7 object-contain group-hover:scale-105 transition-transform"
           />
