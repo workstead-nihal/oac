@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ZoomIn, ChevronLeft, ChevronRight, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 
 interface GalleryItem {
   image: string;
@@ -41,12 +41,14 @@ const galleryItems: GalleryItem[] = Object.entries(images).map(([path, image]) =
 });
 
 type FilterType = 'All' | 'Cosplay' | 'Art' | 'Events';
+type ViewMode = 'carousel' | 'masonry';
 
 /**
- * Displays member creativity in a swipeable horizontal carousel with category filters and prev/next lightbox.
+ * Displays member creativity in a hybrid Carousel + Masonry layout with category filters and prev/next lightbox.
  */
 export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
   const [filter, setFilter] = useState<FilterType>('All');
+  const [viewMode, setViewMode] = useState<ViewMode>('carousel');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
@@ -135,68 +137,139 @@ export default function Gallery({ onJoinClick }: { onJoinClick: () => void }) {
             <span className="text-xs font-mono text-gray-500">
               {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
             </span>
-            <div className="flex items-center gap-2">
+
+            {/* View mode toggle: Carousel vs Masonry */}
+            <div className="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/10" role="group" aria-label="Gallery view mode">
               <button
                 type="button"
-                onClick={() => scrollCarousel('left')}
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"
-                aria-label="Previous gallery items"
+                onClick={() => setViewMode('carousel')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  viewMode === 'carousel'
+                    ? 'bg-[#D91515] text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+                aria-pressed={viewMode === 'carousel'}
               >
-                <ChevronLeft size={20} />
+                <GalleryHorizontal size={14} />
+                <span>Carousel</span>
               </button>
               <button
                 type="button"
-                onClick={() => scrollCarousel('right')}
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"
-                aria-label="Next gallery items"
+                onClick={() => setViewMode('masonry')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  viewMode === 'masonry'
+                    ? 'bg-[#D91515] text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+                aria-pressed={viewMode === 'masonry'}
               >
-                <ChevronRight size={20} />
+                <LayoutGrid size={14} />
+                <span>Masonry</span>
               </button>
             </div>
+
+            {viewMode === 'carousel' && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel('left')}
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"
+                  aria-label="Previous gallery items"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel('right')}
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#F3B334] hover:border-[#F3B334]/40 transition-colors"
+                  aria-label="Next gallery items"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Horizontal Snap Carousel */}
-        <div
-          ref={carouselRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {filtered.map((item, idx) => (
-            <button
-              key={item.image}
-              type="button"
-              onClick={() => setLightboxIndex(idx)}
-              className="group relative w-[76vw] sm:w-[280px] md:w-[300px] aspect-[4/5] flex-shrink-0 snap-start rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-[#F3B334]/50 transition-all duration-300 text-left"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/95 via-[#0C0C0C]/20 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <div className="flex items-end justify-between gap-2">
-                  <div>
-                    <p className="text-white font-semibold text-sm">{item.title}</p>
-                    <p className="text-[#F3B334] text-xs mt-0.5">
-                      {item.category}{item.credit && <> · by {item.credit}</>}
-                    </p>
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <ZoomIn size={16} className="text-white" />
+        {/* Carousel or Classic Masonry Grid */}
+        {viewMode === 'carousel' ? (
+          <div
+            ref={carouselRef}
+            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {filtered.map((item, idx) => (
+              <button
+                key={item.image}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                className="group relative w-[76vw] sm:w-[280px] md:w-[300px] aspect-[4/5] flex-shrink-0 snap-start rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-[#F3B334]/50 transition-all duration-300 text-left"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/95 via-[#0C0C0C]/20 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                  <div className="flex items-end justify-between gap-2">
+                    <div>
+                      <p className="text-white font-semibold text-sm">{item.title}</p>
+                      <p className="text-[#F3B334] text-xs mt-0.5">
+                        {item.category}{item.credit && <> · by {item.credit}</>}
+                      </p>
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                      <ZoomIn size={16} className="text-white" />
+                    </div>
                   </div>
                 </div>
-              </div>
-              {/* Category badge */}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0C0C0C]/75 backdrop-blur-sm border border-white/10">
-                <span className="text-[10px] font-medium text-[#F3B334] uppercase tracking-wider">
-                  {item.category}
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
+                {/* Category badge */}
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0C0C0C]/75 backdrop-blur-sm border border-white/10">
+                  <span className="text-[10px] font-medium text-[#F3B334] uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="columns-2 md:columns-3 gap-4 sm:gap-5">
+            {filtered.map((item, idx) => (
+              <button
+                key={item.image}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                className="group relative w-full mb-4 sm:mb-5 break-inside-avoid rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-[#F3B334]/50 transition-all duration-300 block text-left"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="text-white font-semibold text-sm">{item.title}</p>
+                      <p className="text-[#F3B334] text-xs mt-0.5">
+                        {item.category}{item.credit && <> · by {item.credit}</>}
+                      </p>
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                      <ZoomIn size={16} className="text-white" />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0C0C0C]/75 backdrop-blur-sm border border-white/10">
+                  <span className="text-[10px] font-medium text-[#F3B334] uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* CTA for artists */}
         <div className="mt-10 text-center">
