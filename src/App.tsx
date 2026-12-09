@@ -10,8 +10,15 @@ import JoinModal from '@/components/JoinModal';
 import QuestPopup from '@/components/QuestPopup';
 import ParticleBackground from '@/components/ParticleBackground';
 
+const LINKS_PAGE_URL = 'https://joinoac.in/links/';
+
 export default function App() {
+  // Kept as backup for when the in-app JoinModal form is re-enabled.
   const [joinOpen, setJoinOpen] = useState(false);
+
+  const handleJoinClick = () => {
+    window.location.assign(LINKS_PAGE_URL);
+  };
 
   return (
     <div className="relative min-h-screen bg-[#0C0C0C] text-white">
@@ -27,16 +34,16 @@ export default function App() {
       {/* Snow, Frost & Doomsday Embers Particle Overlay */}
       <ParticleBackground />
 
-      <Navbar onJoinClick={() => setJoinOpen(true)} />
+      <Navbar onJoinClick={handleJoinClick} />
       <main>
-        <Hero onJoinClick={() => setJoinOpen(true)} />
+        <Hero onJoinClick={handleJoinClick} />
         <About />
-        <Branches onJoinClick={() => setJoinOpen(true)} />
-        <Events onJoinClick={() => setJoinOpen(true)} />
-        {/* Added the onJoinClick prop here so the modal opens! */}
-        <Gallery onJoinClick={() => setJoinOpen(true)} />
+        <Branches onJoinClick={handleJoinClick} />
+        <Events onJoinClick={handleJoinClick} />
+        {/* Added the onJoinClick prop here so the modal/redirect triggers! */}
+        <Gallery onJoinClick={handleJoinClick} />
       </main>
-      <Footer onJoinClick={() => setJoinOpen(true)} />
+      <Footer onJoinClick={handleJoinClick} />
       <JoinModal isOpen={joinOpen} onClose={() => setJoinOpen(false)} />
       
       {/* Floating Quest Pop-up */}
