@@ -10,14 +10,11 @@ import JoinModal from '@/components/JoinModal';
 import QuestPopup from '@/components/QuestPopup';
 import ParticleBackground from '@/components/ParticleBackground';
 
-const LINKS_PAGE_URL = 'https://joinoac.in/links/';
-
 export default function App() {
-  // Kept as backup for when the in-app JoinModal form is re-enabled.
   const [joinOpen, setJoinOpen] = useState(false);
 
   const handleJoinClick = () => {
-    window.location.assign(LINKS_PAGE_URL);
+    setJoinOpen(true);
   };
 
   return (
